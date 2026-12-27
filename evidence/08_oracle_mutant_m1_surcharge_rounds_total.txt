@@ -1,0 +1,22 @@
+# date: 2026-12-27T10:57:43+08:00
+# cmd : python3 verifier/oracle/run_oracle.py verifier/mutations/m1_surcharge_rounds_total
+---
+  ok   T-01 2027-04-02 2n 0p
+  FAIL T-02 2027-04-02 2n 0p :: subtotal: 期望 241.26 实得 241.25
+  FAIL T-02 2027-04-02 3n 1p :: subtotal: 期望 337.76 实得 337.75
+  ok   R-03 2027-04-01 3n 0p
+  ok   T-01 2027-04-05 7n 0p
+  ok   T-03 2027-04-05 14n 0p
+  ok   T-03 2027-04-02 6n 3p
+  ok   R-01 2027-04-09 2n 2p
+  ok   C-01 2027-04-02 2n 0p
+  ok   C-02 2027-04-05 7n 0p
+  ok   T-04 2027-04-06 1n 0p
+  ok   R-02 2027-04-02 1n 1p
+  ok   T-01 2027-07-02 7n 0p
+  ok   C-01 2027-07-05 14n 0p
+  FAIL T-02 2027-07-02 4n 0p :: subtotal: 期望 434.26 实得 434.25
+  ok   T-01 2027-07-06 2n 0p
+ORACLE: 14 passed, 3 failed, exit=1
+Bad Request: /api/camp/bookings/
+--- exit: 1

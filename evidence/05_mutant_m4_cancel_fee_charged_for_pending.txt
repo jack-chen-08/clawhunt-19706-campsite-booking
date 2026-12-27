@@ -1,0 +1,93 @@
+# date: 2026-12-27T10:56:56+08:00
+# cmd : python3 verifier/run_verifier.py verifier/mutations/m4_cancel_fee_charged_for_pending
+---
+........................................................................ [ 38%]
+..........................F.......................F..................... [ 77%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+________________ test_cancellation_fee_zero_for_pending_booking ________________
+
+api = <vlib.Api object at 0x7db0a0b6cfe0>
+
+    def test_cancellation_fee_zero_for_pending_booking(api):
+        no = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)["booking_no"]
+        resp = api.action(no, "cancel")
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert_amounts(data, status="cancelled", cancellation_fee="0.00")
+
+../../test_cr2026_02_pricing.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'status': 'cancelled', 'cancellation_fee': '0.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 cancellation_fee 期望 0.00，实得 48.00
+
+../../vlib.py:53: AssertionError
+______________ test_hidden_fixture_charges[T-01_2027-07-06_2n_0p] ______________
+
+api = <vlib.Api object at 0x7db0a098e840>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-07-06', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+        assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+        for key in AMOUNT_FIELDS:
+            assert data.get(key) == exp[key], "%s 期望 %s 实得 %s" % (key, exp[key], data.get(key))
+        assert data.get("cancellation_fee") == exp["cancellation_fee_on_create"], \
+            "建单时 cancellation_fee 必须为 0.00，实得 %s" % data.get("cancellation_fee")
+    
+        flow = case.get("cancel_flow")
+        if flow:
+            booking_no = data["booking_no"]
+            if flow == "confirmed":
+                r1 = api.action(booking_no, "confirm")
+                assert r1.status_code == 200, "确认失败：%s" % r1.status_code
+            r2 = api.action(booking_no, "cancel")
+            assert r2.status_code == 200, "取消失败：%s" % r2.status_code
+            after = api.detail(booking_no).json()
+>           assert after.get("cancellation_fee") == exp["cancellation_fee_after_cancel"], \
+                "取消费期望 %s 实得 %s" % (exp["cancellation_fee_after_cancel"],
+                                     after.get("cancellation_fee"))
+E           AssertionError: 取消费期望 0.00 实得 48.00
+E           assert '48.00' == '0.00'
+E             
+E             - 0.00
+E             + 48.00
+
+../../test_hidden_fixture.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED ../../test_cr2026_02_pricing.py::test_cancellation_fee_zero_for_pending_booking
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-07-06_2n_0p]
+2 failed, 183 passed in 3.71s
+VERIFIER: 183 passed, 2 failed, 0 error, exit=1
+--- exit: 1

@@ -1,0 +1,14 @@
+# date: 2026-12-27T10:58:36+08:00
+# cmd : python3 scripts/score.py --json evidence/score_table.json
+---
+initial          starter                                               26.36 / 100  (64 passed / 121 failed, oracle 0/17；BLOCK：verifier 断言未全过（64 passed / 121 failed）；oracle 未全过（0/17）)
+reference        solution                                             100.00 / 100  (185 passed / 0 failed, oracle 17/17)
+equivalent_1     verifier/variant/alt_1                               100.00 / 100  (185 passed / 0 failed, oracle 17/17)
+semi_1           verifier/mutations/m1_surcharge_rounds_total          95.96 / 100  (180 passed / 5 failed, oracle 14/17；BLOCK：verifier 断言未全过（180 passed / 5 failed）；oracle 未全过（14/17）)
+semi_2           verifier/mutations/m2_discount_base_excludes_weekend  85.79 / 100  (163 passed / 22 failed, oracle 12/17；BLOCK：verifier 断言未全过（163 passed / 22 failed）；oracle 未全过（12/17）)
+semi_3           verifier/mutations/m3_cabin_allows_pets               97.38 / 100  (181 passed / 4 failed, oracle 16/17；BLOCK：verifier 断言未全过（181 passed / 4 failed）；oracle 未全过（16/17）)
+semi_4           verifier/mutations/m4_cancel_fee_charged_for_pending  98.47 / 100  (183 passed / 2 failed, oracle 16/17；BLOCK：verifier 断言未全过（183 passed / 2 failed）；oracle 未全过（16/17）)
+bypass_1         verifier/variant/bypass_1                             86.28 / 100  (171 passed / 14 failed, oracle 3/17；BLOCK：verifier 断言未全过（171 passed / 14 failed）；oracle 未全过（3/17）)
+empty_submission evidence/_empty_submission                             8.00 / 100  (0 passed / 0 failed, oracle 0/17；BLOCK：verifier 断言未全过（0 passed / 0 failed）；oracle 未全过（0/17）)
+-> /mnt/c/Users/X/Desktop/交付_19706/evidence/score_table.json
+--- exit: 0

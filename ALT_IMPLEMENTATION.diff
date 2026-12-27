@@ -1,0 +1,76 @@
+--- a/03_reference/camp/pricing.py
++++ b/03_reference/camp/pricing.py
+@@ -14,7 +14,6 @@
+ 
+ 一切金额均为 Decimal，量化到分，一律 ROUND_HALF_UP。
+ """
+-from datetime import timedelta
+ from decimal import Decimal, ROUND_HALF_UP
+ 
+ CENT = Decimal("0.01")
+@@ -40,10 +39,12 @@
+ 
+ 
+ def count_weekend_nights(check_in_date, nights):
+-    """入住区间内落在周五 / 周六的晚数。"""
+-    total = 0
+-    for offset in range(nights):
+-        if (check_in_date + timedelta(days=offset)).weekday() in WEEKEND_WEEKDAYS:
++    """入住区间内落在周五 / 周六的晚数（整周 × 2 + 余晚逐个补数）。"""
++    full_weeks, remainder = divmod(nights, 7)
++    total = full_weeks * len(WEEKEND_WEEKDAYS)
++    start_weekday = check_in_date.weekday()
++    for step in range(remainder):
++        if (start_weekday + step) % 7 in WEEKEND_WEEKDAYS:
+             total += 1
+     return total
+ 
+@@ -58,16 +59,20 @@
+     base = q2(Decimal(nightly_fee) * nights)
+     if check_in_date is None:
+         return base
+-    weekend_nights = count_weekend_nights(check_in_date, nights)
+-    return q2(base + weekend_surcharge_per_night(nightly_fee) * weekend_nights)
++    surcharge_total = weekend_surcharge_per_night(nightly_fee) * count_weekend_nights(check_in_date, nights)
++    components = [base, q2(surcharge_total)]
++    return q2(sum(components, ZERO))
+ 
+ 
+ def discount_rate_for(nights):
+     """长住折扣率。"""
+-    if nights >= LONG_STAY_HIGH_MIN_NIGHTS:
+-        return LONG_STAY_HIGH_DISCOUNT_RATE
+-    if nights >= LONG_STAY_MIN_NIGHTS:
+-        return LONG_STAY_DISCOUNT_RATE
++    ladder = (
++        (LONG_STAY_HIGH_MIN_NIGHTS, LONG_STAY_HIGH_DISCOUNT_RATE),
++        (LONG_STAY_MIN_NIGHTS, LONG_STAY_DISCOUNT_RATE),
++    )
++    for threshold, rate in ladder:
++        if nights >= threshold:
++            return rate
+     return ZERO
+ 
+ 
+@@ -76,9 +81,9 @@
+     weekend_nights = count_weekend_nights(check_in_date, nights)
+     subtotal = compute_subtotal(campsite.nightly_fee, nights, check_in_date)
+     discount_amount = q2(subtotal * discount_rate_for(nights))
+-    pet_fee = q2(PET_FEE_PER_NIGHT * Decimal(pets) * nights)
++    pet_fee = q2(PET_FEE_PER_NIGHT * Decimal(pets * nights))
+     cleaning_fee = q2(CABIN_CLEANING_FEE if campsite.zone == "cabin" else ZERO)
+-    total = q2(subtotal - discount_amount + pet_fee + cleaning_fee)
++    total = q2((subtotal + pet_fee + cleaning_fee) - discount_amount)
+     return {
+         "subtotal": subtotal,
+         "weekend_nights": weekend_nights,
+@@ -91,6 +96,6 @@
+ 
+ def cancellation_fee_for(subtotal, status):
+     """取消费：仅已确认单收 subtotal 的 20%。"""
+-    if status == "confirmed":
+-        return q2(Decimal(subtotal) * CANCELLATION_FEE_RATE)
+-    return ZERO
++    if status != "confirmed":
++        return ZERO
++    return q2(Decimal(subtotal) / Decimal("5"))

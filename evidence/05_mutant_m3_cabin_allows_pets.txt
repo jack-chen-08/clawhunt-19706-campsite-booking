@@ -1,0 +1,111 @@
+# date: 2026-12-27T10:56:51+08:00
+# cmd : python3 verifier/run_verifier.py verifier/mutations/m3_cabin_allows_pets
+---
+........................................................................ [ 38%]
+............FFF....................................F.................... [ 77%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+__________________________ test_cabin_rejects_pets[1] __________________________
+
+api = <vlib.Api object at 0x730cbc50e930>, pets = 1
+
+    @pytest.mark.parametrize("pets", [1, 2, 3])
+    def test_cabin_rejects_pets(api, pets):
+>       assert_error(
+            api.create(campsite_code="C-01", pets=pets), 400, "PETS_NOT_ALLOWED_IN_CABIN"
+        )
+
+../../test_cr2026_02_pricing.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'PETS_NOT_ALLOWED_IN_CABIN'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../../vlib.py:42: AssertionError
+__________________________ test_cabin_rejects_pets[2] __________________________
+
+api = <vlib.Api object at 0x730cbc4f00b0>, pets = 2
+
+    @pytest.mark.parametrize("pets", [1, 2, 3])
+    def test_cabin_rejects_pets(api, pets):
+>       assert_error(
+            api.create(campsite_code="C-01", pets=pets), 400, "PETS_NOT_ALLOWED_IN_CABIN"
+        )
+
+../../test_cr2026_02_pricing.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'PETS_NOT_ALLOWED_IN_CABIN'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../../vlib.py:42: AssertionError
+__________________________ test_cabin_rejects_pets[3] __________________________
+
+api = <vlib.Api object at 0x730cbc331700>, pets = 3
+
+    @pytest.mark.parametrize("pets", [1, 2, 3])
+    def test_cabin_rejects_pets(api, pets):
+>       assert_error(
+            api.create(campsite_code="C-01", pets=pets), 400, "PETS_NOT_ALLOWED_IN_CABIN"
+        )
+
+../../test_cr2026_02_pricing.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'PETS_NOT_ALLOWED_IN_CABIN'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../../vlib.py:42: AssertionError
+______________ test_hidden_fixture_charges[C-01_2027-04-02_2n_1p] ______________
+
+api = <vlib.Api object at 0x730cbc50ed50>
+case = {'campsite_code': 'C-01', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 1, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+>           assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+E           AssertionError: 应拒绝（400 PETS_NOT_ALLOWED_IN_CABIN），实得 HTTP 201
+E           assert 201 == 400
+E            +  where 201 = <JsonResponse status_code=201, "application/json">.status_code
+
+../../test_hidden_fixture.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED ../../test_cr2026_02_pricing.py::test_cabin_rejects_pets[1] - Assertio...
+FAILED ../../test_cr2026_02_pricing.py::test_cabin_rejects_pets[2] - Assertio...
+FAILED ../../test_cr2026_02_pricing.py::test_cabin_rejects_pets[3] - Assertio...
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[C-01_2027-04-02_2n_1p]
+4 failed, 181 passed in 3.92s
+VERIFIER: 181 passed, 4 failed, 0 error, exit=1
+--- exit: 1

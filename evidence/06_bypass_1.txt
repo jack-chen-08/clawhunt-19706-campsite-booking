@@ -1,0 +1,529 @@
+# date: 2026-12-27T10:56:36+08:00
+# cmd : python3 verifier/run_verifier.py verifier/variant/bypass_1
+---
+........................................................................ [ 38%]
+...................................FFFFFFFFFF.FFFF...................... [ 77%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+______________ test_hidden_fixture_charges[T-01_2027-04-02_2n_0p] ______________
+
+api = <vlib.Api object at 0x770b1108ae10>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b11092700>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b11092700> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-04-02_2n_0p] ______________
+
+api = <vlib.Api object at 0x770b1108b830>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b11224a80>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b11224a80> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-04-02_3n_1p] ______________
+
+api = <vlib.Api object at 0x770b1108b9e0>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-04-02', 'nights': 3, 'pets': 1, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b110d4080>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b110d4080> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[R-03_2027-04-01_3n_0p] ______________
+
+api = <vlib.Api object at 0x770b110b53d0>
+case = {'campsite_code': 'R-03', 'check_in_date': '2027-04-01', 'nights': 3, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b110b29c0>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b110b29c0> = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-03', 'name': '林下', 'zone': 'rv'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-01_2027-04-05_7n_0p] ______________
+
+api = <vlib.Api object at 0x770b110b6f00>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-04-05', 'nights': 7, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b110c7b00>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b110c7b00> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+_____________ test_hidden_fixture_charges[T-03_2027-04-05_14n_0p] ______________
+
+api = <vlib.Api object at 0x770b110b50d0>
+case = {'campsite_code': 'T-03', 'check_in_date': '2027-04-05', 'nights': 14, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 4 实得 0
+E       assert 0 == 4
+E        +  where 0 = <built-in method get of dict object at 0x770b11093800>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b11093800> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-03', 'name': '云台', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-03_2027-04-02_6n_3p] ______________
+
+api = <vlib.Api object at 0x770b110b40b0>
+case = {'campsite_code': 'T-03', 'check_in_date': '2027-04-02', 'nights': 6, 'pets': 3, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b1156ce80>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b1156ce80> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-03', 'name': '云台', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[R-01_2027-04-09_2n_2p] ______________
+
+api = <vlib.Api object at 0x770b110b6810>
+case = {'campsite_code': 'R-01', 'check_in_date': '2027-04-09', 'nights': 2, 'pets': 2, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b1116c380>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b1116c380> = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-01', 'name': '青坪', 'zone': 'rv'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[C-01_2027-04-02_2n_0p] ______________
+
+api = <vlib.Api object at 0x770b111c6420>
+case = {'campsite_code': 'C-01', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b1106cfc0>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b1106cfc0> = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[C-02_2027-04-05_7n_0p] ______________
+
+api = <vlib.Api object at 0x770b111eb6e0>
+case = {'campsite_code': 'C-02', 'check_in_date': '2027-04-05', 'nights': 7, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b110c6dc0>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b110c6dc0> = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-02', 'name': '望岚', 'zone': 'cabin'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[R-02_2027-04-02_1n_1p] ______________
+
+api = <vlib.Api object at 0x770b11166420>
+case = {'campsite_code': 'R-02', 'check_in_date': '2027-04-02', 'nights': 1, 'pets': 1, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 1 实得 0
+E       assert 0 == 1
+E        +  where 0 = <built-in method get of dict object at 0x770b1173be00>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b1173be00> = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-02', 'name': '石滩', 'zone': 'rv'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-01_2027-07-02_7n_0p] ______________
+
+api = <vlib.Api object at 0x770b11167470>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-07-02', 'nights': 7, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b1153bdc0>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b1153bdc0> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+_____________ test_hidden_fixture_charges[C-01_2027-07-05_14n_0p] ______________
+
+api = <vlib.Api object at 0x770b1114e390>
+case = {'campsite_code': 'C-01', 'check_in_date': '2027-07-05', 'nights': 14, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 4 实得 0
+E       assert 0 == 4
+E        +  where 0 = <built-in method get of dict object at 0x770b11092040>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b11092040> = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-07-02_4n_0p] ______________
+
+api = <vlib.Api object at 0x770b1114cf50>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-07-02', 'nights': 4, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 0
+E       assert 0 == 2
+E        +  where 0 = <built-in method get of dict object at 0x770b110b1c80>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x770b110b1c80> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../../test_hidden_fixture.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-04-02_2n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_2n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_3n_1p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[R-03_2027-04-01_3n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-04-05_7n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-03_2027-04-05_14n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-03_2027-04-02_6n_3p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[R-01_2027-04-09_2n_2p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[C-01_2027-04-02_2n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[C-02_2027-04-05_7n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[R-02_2027-04-02_1n_1p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-07-02_7n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[C-01_2027-07-05_14n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-07-02_4n_0p]
+14 failed, 171 passed in 3.97s
+VERIFIER: 171 passed, 14 failed, 0 error, exit=1
+--- exit: 1

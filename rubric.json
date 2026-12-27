@@ -1,0 +1,52 @@
+{
+  "schema": "clawhunt.delivery.rubric/1",
+  "task_id": "19706",
+  "task_slug": "cr2026-02-camp-booking-charges",
+  "platform": { "listing_id": 10693, "price_cents": 8740, "currency": "USD", "duration_hours": 72 },
+  "total": 100,
+  "machine_scored_only": true,
+  "components": {
+    "A_assertions": {
+      "max": 80,
+      "formula": "80 * sum(weight * passed_in_module) / 292",
+      "modules": [
+        { "file": "verifier/test_r1_baseline.py", "tag": "R", "weight": 1, "cases": 61 },
+        { "file": "verifier/test_cr2026_02_pricing.py", "tag": "P", "weight": 2, "cases": 62 },
+        { "file": "verifier/test_cr2026_02_api.py", "tag": "A", "weight": 2, "cases": 45 },
+        { "file": "verifier/test_hidden_fixture.py", "tag": "H", "weight": 1, "cases": 17 }
+      ],
+      "weight_sum": 292,
+      "case_total": 185,
+      "partial_credit_per_case": false
+    },
+    "B_independent_oracle": {
+      "max": 12,
+      "formula": "12 * oracle_passed / 17",
+      "cases": 17,
+      "runner": "verifier/oracle/run_oracle.py",
+      "fixture": "verifier/hidden/bookings_fixture.json",
+      "independent_math": "fractions + integer cents (no Decimal, no candidate imports)"
+    },
+    "C_delivery_completeness": {
+      "max": 8,
+      "items": [
+        { "item": "4 mutants all caught (matrix.json semi_* ok)", "points": 4 },
+        { "item": "evidence/INDEX.md has >=3 table rows", "points": 2 },
+        { "item": "docs four files present (RUBRIC/BLOCKING_CRITERIA/SOURCES_AND_LICENSES/VERIFIER_REVIEW)", "points": 2 }
+      ]
+    }
+  },
+  "blocking": {
+    "candidate_side": ["B1-1..B1-8"],
+    "package_side": ["B2-1..B2-8"],
+    "reference": "docs/BLOCKING_CRITERIA.md"
+  },
+  "declared_scores": {
+    "reference": 100.0,
+    "equivalent_1": 100.0,
+    "initial": null,
+    "empty_submission": null,
+    "bypass_1": null
+  },
+  "human_scored": 0
+}

@@ -1,0 +1,7 @@
+# date: 2026-12-27T10:58:47+08:00
+# cmd : 包体量统计（不含 evidence/）
+---
+files: 426
+total_bytes: 898572
+total_mb: 0.86
+--- exit: 0

@@ -1,0 +1,5 @@
+# date: 2026-12-27T10:56:56+08:00
+# cmd : python3 verifier/run_verifier.py evidence/_empty_submission
+---
+VERIFIER: 0 passed, 0 failed, 1 error, exit=2  (目标目录无 manage.py: /mnt/c/Users/X/Desktop/交付_19706/evidence/_empty_submission)
+--- exit: 2

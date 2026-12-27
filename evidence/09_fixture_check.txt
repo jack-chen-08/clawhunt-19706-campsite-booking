@@ -1,0 +1,5 @@
+# date: 2026-12-27T10:57:46+08:00
+# cmd : python3 verifier/hidden/check_fixture.py
+---
+FIXTURE OK: 17 cases 与 oracle 现算逐字节一致
+--- exit: 0

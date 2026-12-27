@@ -1,0 +1,66 @@
+# 05_license/verify_log.txt · 交付自检命令 / 退出码 / 末行结论串
+# 日期：2026-12-27（WSL, Python 3.12 / Django 6.1.4 / pytest 9.1.1 / pytest-django 4.14.0）
+# 工作目录：~/桌面/交付_19706
+
+[1] python3 verifier/run_verifier.py solution
+    退出码 0
+    末行：VERIFIER: 185 passed, 0 failed, 0 error, exit=0
+
+[2] python3 verifier/run_verifier.py starter
+    退出码 1
+    末行：VERIFIER: 64 passed, 121 failed, 0 error, exit=1
+
+[3] python3 verifier/run_verifier.py verifier/variant/alt_1
+    退出码 0
+    末行：VERIFIER: 185 passed, 0 failed, 0 error, exit=0
+
+[4] python3 verifier/run_verifier.py verifier/variant/bypass_1
+    退出码 1
+    末行：VERIFIER: 171 passed, 14 failed, 0 error, exit=1
+
+[5] python3 verifier/run_verifier.py verifier/mutations/m1_surcharge_rounds_total
+    退出码 1
+    末行：VERIFIER: 180 passed, 5 failed, 0 error, exit=1
+
+[6] python3 verifier/run_verifier.py verifier/mutations/m2_discount_base_excludes_weekend
+    退出码 1
+    末行：VERIFIER: 163 passed, 22 failed, 0 error, exit=1
+
+[7] python3 verifier/run_verifier.py verifier/mutations/m3_cabin_allows_pets
+    退出码 1
+    末行：VERIFIER: 181 passed, 4 failed, 0 error, exit=1
+
+[8] python3 verifier/run_verifier.py verifier/mutations/m4_cancel_fee_charged_for_pending
+    退出码 1
+    末行：VERIFIER: 183 passed, 2 failed, 0 error, exit=1
+
+[9] python3 verifier/oracle/run_oracle.py solution
+    退出码 0
+    末行：ORACLE: 17 passed, 0 failed, exit=0
+
+[10] python3 verifier/hidden/check_fixture.py
+    退出码 0
+    末行：FIXTURE OK: 17 cases 与 oracle 现算逐字节一致
+
+[11] python3 scripts/run_matrix.py
+    退出码 0
+    末行：all_ok = True（写出 verification-artifacts/matrix.json）
+
+[12] python3 scripts/score.py --json evidence/score_table.json
+    退出码 0
+    末行：reference 100.00 / equivalent_1 100.00 / initial 26.36 / bypass_1 86.28 / empty 8.00
+
+[13] python3 -m pytest test_package.py -q
+    退出码 0
+    末行：11 passed
+
+[14] python3 ~/.hermes/shared-skills/productivity/clawhunt-delivery-selfcheck/package_gate.py .
+    退出码 0
+    末行：== 12/12 PASS, 0 MISSING ==
+
+[15] python3 ~/.clawhunt/tools/bid_gate.py precheck 19706 ~/桌面/clawhunt/投标_19706/投标文本_v2.md 8740
+    退出码 0
+    末行：PRECHECK PASS 19706：4975 字符，4976 原文字符，红线 0（未落凭据；交回后由主控复审签据）
+
+[16] 注：add_four_states.py 只认 Node 包（node --test test_*.mjs + TARGET 环境变量），本包 Django/pytest 栈
+    不可用；等价物为 [11] scripts/run_matrix.py（四态 + 规避版，结果落 verification-artifacts/matrix.json）。

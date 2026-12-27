@@ -1,0 +1,96 @@
+{
+  "seed": 20261222,
+  "base_date": "2026-11-03",
+  "count": 11,
+  "synthetic": true,
+  "campsites": [
+    {
+      "code": "T-01",
+      "name": "松风",
+      "zone": "tent",
+      "max_guests": 4,
+      "nightly_fee": "120.00",
+      "status": "open"
+    },
+    {
+      "code": "T-02",
+      "name": "听溪",
+      "zone": "tent",
+      "max_guests": 4,
+      "nightly_fee": "96.50",
+      "status": "open"
+    },
+    {
+      "code": "T-03",
+      "name": "云台",
+      "zone": "tent",
+      "max_guests": 6,
+      "nightly_fee": "150.00",
+      "status": "open"
+    },
+    {
+      "code": "T-04",
+      "name": "野径",
+      "zone": "tent",
+      "max_guests": 2,
+      "nightly_fee": "95.00",
+      "status": "open"
+    },
+    {
+      "code": "T-05",
+      "name": "北坡",
+      "zone": "tent",
+      "max_guests": 4,
+      "nightly_fee": "110.00",
+      "status": "maintenance"
+    },
+    {
+      "code": "R-01",
+      "name": "青坪",
+      "zone": "rv",
+      "max_guests": 6,
+      "nightly_fee": "200.00",
+      "status": "open"
+    },
+    {
+      "code": "R-02",
+      "name": "石滩",
+      "zone": "rv",
+      "max_guests": 4,
+      "nightly_fee": "168.00",
+      "status": "open"
+    },
+    {
+      "code": "R-03",
+      "name": "林下",
+      "zone": "rv",
+      "max_guests": 5,
+      "nightly_fee": "205.75",
+      "status": "open"
+    },
+    {
+      "code": "C-01",
+      "name": "栖木",
+      "zone": "cabin",
+      "max_guests": 4,
+      "nightly_fee": "380.00",
+      "status": "open"
+    },
+    {
+      "code": "C-02",
+      "name": "望岚",
+      "zone": "cabin",
+      "max_guests": 6,
+      "nightly_fee": "460.00",
+      "status": "open"
+    },
+    {
+      "code": "C-03",
+      "name": "鹿眠",
+      "zone": "cabin",
+      "max_guests": 8,
+      "nightly_fee": "520.00",
+      "status": "open"
+    }
+  ]
+}

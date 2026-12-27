@@ -1,0 +1,311 @@
+{
+  "generated_by": "verifier/oracle/oracle_cases.py::build_fixture",
+  "spec": "01_requirement/需求说明.md §5.1–5.8",
+  "independence": "fractions 整数分量重算，不 import 候选工程代码",
+  "case_count": 17,
+  "cases": [
+    {
+      "campsite_code": "T-01",
+      "check_in_date": "2027-04-02",
+      "nights": 2,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "300.00",
+        "discount_amount": "0.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "300.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-02",
+      "check_in_date": "2027-04-02",
+      "nights": 2,
+      "pets": 0,
+      "source": "phone",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "241.26",
+        "discount_amount": "0.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "241.26",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-02",
+      "check_in_date": "2027-04-02",
+      "nights": 3,
+      "pets": 1,
+      "source": "walkin",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "337.76",
+        "discount_amount": "0.00",
+        "pet_fee": "90.00",
+        "cleaning_fee": "0.00",
+        "total": "427.76",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "R-03",
+      "check_in_date": "2027-04-01",
+      "nights": 3,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "720.13",
+        "discount_amount": "0.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "720.13",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-01",
+      "check_in_date": "2027-04-05",
+      "nights": 7,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "900.00",
+        "discount_amount": "90.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "810.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-03",
+      "check_in_date": "2027-04-05",
+      "nights": 14,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 4,
+        "subtotal": "2250.00",
+        "discount_amount": "337.50",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "1912.50",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-03",
+      "check_in_date": "2027-04-02",
+      "nights": 6,
+      "pets": 3,
+      "source": "phone",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "975.00",
+        "discount_amount": "0.00",
+        "pet_fee": "540.00",
+        "cleaning_fee": "0.00",
+        "total": "1515.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "R-01",
+      "check_in_date": "2027-04-09",
+      "nights": 2,
+      "pets": 2,
+      "source": "walkin",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "500.00",
+        "discount_amount": "0.00",
+        "pet_fee": "120.00",
+        "cleaning_fee": "0.00",
+        "total": "620.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "C-01",
+      "check_in_date": "2027-04-02",
+      "nights": 2,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "950.00",
+        "discount_amount": "0.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "80.00",
+        "total": "1030.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "C-02",
+      "check_in_date": "2027-04-05",
+      "nights": 7,
+      "pets": 0,
+      "source": "phone",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "3450.00",
+        "discount_amount": "345.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "80.00",
+        "total": "3185.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-04",
+      "check_in_date": "2027-04-06",
+      "nights": 1,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 0,
+        "subtotal": "95.00",
+        "discount_amount": "0.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "95.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "R-02",
+      "check_in_date": "2027-04-02",
+      "nights": 1,
+      "pets": 1,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 1,
+        "subtotal": "210.00",
+        "discount_amount": "0.00",
+        "pet_fee": "30.00",
+        "cleaning_fee": "0.00",
+        "total": "240.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-01",
+      "check_in_date": "2027-07-02",
+      "nights": 7,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "900.00",
+        "discount_amount": "90.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "810.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "C-01",
+      "check_in_date": "2027-07-05",
+      "nights": 14,
+      "pets": 0,
+      "source": "walkin",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 4,
+        "subtotal": "5700.00",
+        "discount_amount": "855.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "80.00",
+        "total": "4925.00",
+        "cancellation_fee_on_create": "0.00"
+      },
+      "cancel_flow": null
+    },
+    {
+      "campsite_code": "T-02",
+      "check_in_date": "2027-07-02",
+      "nights": 4,
+      "pets": 0,
+      "source": "web",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 2,
+        "subtotal": "434.26",
+        "discount_amount": "0.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "434.26",
+        "cancellation_fee_on_create": "0.00",
+        "cancellation_fee_after_cancel": "86.85"
+      },
+      "cancel_flow": "confirmed"
+    },
+    {
+      "campsite_code": "T-01",
+      "check_in_date": "2027-07-06",
+      "nights": 2,
+      "pets": 0,
+      "source": "phone",
+      "guests": 2,
+      "expected": {
+        "weekend_nights": 0,
+        "subtotal": "240.00",
+        "discount_amount": "0.00",
+        "pet_fee": "0.00",
+        "cleaning_fee": "0.00",
+        "total": "240.00",
+        "cancellation_fee_on_create": "0.00",
+        "cancellation_fee_after_cancel": "0.00"
+      },
+      "cancel_flow": "pending"
+    },
+    {
+      "campsite_code": "C-01",
+      "check_in_date": "2027-04-02",
+      "nights": 2,
+      "pets": 1,
+      "source": "web",
+      "guests": 2,
+      "expected_error": "PETS_NOT_ALLOWED_IN_CABIN",
+      "cancel_flow": null,
+      "expected": {
+        "error_code": "PETS_NOT_ALLOWED_IN_CABIN"
+      }
+    }
+  ]
+}

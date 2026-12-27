@@ -1,0 +1,9 @@
+{
+  "count": 4,
+  "names": [
+    "m1_surcharge_rounds_total",
+    "m2_discount_base_excludes_weekend",
+    "m3_cabin_allows_pets",
+    "m4_cancel_fee_charged_for_pending"
+  ]
+}

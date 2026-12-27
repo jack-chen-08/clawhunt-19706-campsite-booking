@@ -1,0 +1,13 @@
+# date: 2026-12-27T10:57:38+08:00
+# cmd : python3 scripts/run_matrix.py
+---
+initial       starter                                                64 passed  121 failed  0 error exit=1   expect=should_fail  OK
+reference     solution                                              185 passed    0 failed  0 error exit=0   expect=should_pass  OK
+equivalent_1  verifier/variant/alt_1                                185 passed    0 failed  0 error exit=0   expect=should_pass  OK
+semi_1        verifier/mutations/m1_surcharge_rounds_total          180 passed    5 failed  0 error exit=1   expect=should_fail  OK
+semi_2        verifier/mutations/m2_discount_base_excludes_weekend  163 passed   22 failed  0 error exit=1   expect=should_fail  OK
+semi_3        verifier/mutations/m3_cabin_allows_pets               181 passed    4 failed  0 error exit=1   expect=should_fail  OK
+semi_4        verifier/mutations/m4_cancel_fee_charged_for_pending  183 passed    2 failed  0 error exit=1   expect=should_fail  OK
+bypass_1      verifier/variant/bypass_1                             171 passed   14 failed  0 error exit=1   expect=should_fail  OK
+all_ok = True -> /mnt/c/Users/X/Desktop/交付_19706/verification-artifacts/matrix.json
+--- exit: 0

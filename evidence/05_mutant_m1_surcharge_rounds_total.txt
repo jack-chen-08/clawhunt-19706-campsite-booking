@@ -1,0 +1,195 @@
+# date: 2026-12-27T10:56:41+08:00
+# cmd : python3 verifier/run_verifier.py verifier/mutations/m1_surcharge_rounds_total
+---
+.......................................................F............F... [ 38%]
+....................................FF...........F...................... [ 77%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+__________________ test_weekend_surcharge_per_night_rounding ___________________
+
+api = <vlib.Api object at 0x7763205fdca0>
+
+    def test_weekend_surcharge_per_night_rounding(api):
+        """T-02 每晚 96.50：25% = 24.125 → q2 得 24.13；两晚周末 2 × 24.13 = 48.26，
+        小计 193.00 + 48.26 = 241.26（若按整段 193.00 × 25% 得 48.25 → 241.25，属错法）。"""
+        data = api.create_ok(campsite_code="T-02", check_in_date=FRI, nights=2)
+>       assert_amounts(data, weekend_nights=2, subtotal="241.26", total="241.26")
+
+../../test_cr2026_02_pricing.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '241.26', 'total': '241.26'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 241.26，实得 241.25
+
+../../vlib.py:53: AssertionError
+_______________ test_discount_rounding[T-02-723.76-72.38-651.38] _______________
+
+api = <vlib.Api object at 0x77632074bc50>, code = 'T-02', subtotal = '723.76'
+discount = '72.38', total = '651.38'
+
+    @pytest.mark.parametrize(
+        "code,subtotal,discount,total",
+        [
+            ("T-02", "723.76", "72.38", "651.38"),     # q2(723.76 × 0.10) = 72.376 → 72.38
+            ("R-03", "1543.13", "154.31", "1388.82"),  # q2(154.313) → 154.31，向下
+        ],
+    )
+    def test_discount_rounding(api, code, subtotal, discount, total):
+        data = api.create_ok(campsite_code=code, check_in_date=MON, nights=7)
+>       assert_amounts(data, subtotal=subtotal, discount_amount=discount, total=total)
+
+../../test_cr2026_02_pricing.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '723.76', 'discount_amount': '72.38', 'total': '651.38'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 723.76，实得 723.75
+
+../../vlib.py:53: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-04-02_2n_0p] ______________
+
+api = <vlib.Api object at 0x7763204f8620>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+        assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+        for key in AMOUNT_FIELDS:
+>           assert data.get(key) == exp[key], "%s 期望 %s 实得 %s" % (key, exp[key], data.get(key))
+E           AssertionError: subtotal 期望 241.26 实得 241.25
+E           assert '241.25' == '241.26'
+E             
+E             - 241.26
+E             ?      ^
+E             + 241.25
+E             ?      ^
+
+../../test_hidden_fixture.py:52: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-04-02_3n_1p] ______________
+
+api = <vlib.Api object at 0x7763204f29f0>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-04-02', 'nights': 3, 'pets': 1, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+        assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+        for key in AMOUNT_FIELDS:
+>           assert data.get(key) == exp[key], "%s 期望 %s 实得 %s" % (key, exp[key], data.get(key))
+E           AssertionError: subtotal 期望 337.76 实得 337.75
+E           assert '337.75' == '337.76'
+E             
+E             - 337.76
+E             ?      ^
+E             + 337.75
+E             ?      ^
+
+../../test_hidden_fixture.py:52: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-07-02_4n_0p] ______________
+
+api = <vlib.Api object at 0x7763204f0530>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-07-02', 'nights': 4, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+        assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+        for key in AMOUNT_FIELDS:
+>           assert data.get(key) == exp[key], "%s 期望 %s 实得 %s" % (key, exp[key], data.get(key))
+E           AssertionError: subtotal 期望 434.26 实得 434.25
+E           assert '434.25' == '434.26'
+E             
+E             - 434.26
+E             ?      ^
+E             + 434.25
+E             ?      ^
+
+../../test_hidden_fixture.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED ../../test_cr2026_02_pricing.py::test_weekend_surcharge_per_night_rounding
+FAILED ../../test_cr2026_02_pricing.py::test_discount_rounding[T-02-723.76-72.38-651.38]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_2n_0p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_3n_1p]
+FAILED ../../test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-07-02_4n_0p]
+5 failed, 180 passed in 3.73s
+VERIFIER: 180 passed, 5 failed, 0 error, exit=1
+--- exit: 1

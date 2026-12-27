@@ -1,0 +1,85 @@
+{
+  "all_ok": true,
+  "cases": [
+    {
+      "case": "initial",
+      "target": "starter",
+      "passed": 64,
+      "failed": 121,
+      "errors": 0,
+      "exit": 1,
+      "expect": "should_fail",
+      "ok": true
+    },
+    {
+      "case": "reference",
+      "target": "solution",
+      "passed": 185,
+      "failed": 0,
+      "errors": 0,
+      "exit": 0,
+      "expect": "should_pass",
+      "ok": true
+    },
+    {
+      "case": "equivalent_1",
+      "target": "verifier/variant/alt_1",
+      "passed": 185,
+      "failed": 0,
+      "errors": 0,
+      "exit": 0,
+      "expect": "should_pass",
+      "ok": true
+    },
+    {
+      "case": "semi_1",
+      "target": "verifier/mutations/m1_surcharge_rounds_total",
+      "passed": 180,
+      "failed": 5,
+      "errors": 0,
+      "exit": 1,
+      "expect": "should_fail",
+      "ok": true
+    },
+    {
+      "case": "semi_2",
+      "target": "verifier/mutations/m2_discount_base_excludes_weekend",
+      "passed": 163,
+      "failed": 22,
+      "errors": 0,
+      "exit": 1,
+      "expect": "should_fail",
+      "ok": true
+    },
+    {
+      "case": "semi_3",
+      "target": "verifier/mutations/m3_cabin_allows_pets",
+      "passed": 181,
+      "failed": 4,
+      "errors": 0,
+      "exit": 1,
+      "expect": "should_fail",
+      "ok": true
+    },
+    {
+      "case": "semi_4",
+      "target": "verifier/mutations/m4_cancel_fee_charged_for_pending",
+      "passed": 183,
+      "failed": 2,
+      "errors": 0,
+      "exit": 1,
+      "expect": "should_fail",
+      "ok": true
+    },
+    {
+      "case": "bypass_1",
+      "target": "verifier/variant/bypass_1",
+      "passed": 171,
+      "failed": 14,
+      "errors": 0,
+      "exit": 1,
+      "expect": "should_fail",
+      "ok": true
+    }
+  ]
+}

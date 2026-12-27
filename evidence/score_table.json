@@ -1,0 +1,422 @@
+{
+  "rubric": "docs/RUBRIC.md",
+  "rows": [
+    {
+      "target": "starter",
+      "assert_score": 18.36,
+      "oracle": "0/17",
+      "oracle_score": 0.0,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 26.36,
+      "verifier_passed": 64,
+      "verifier_failed": 121,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 1,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 2,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 0,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [
+        "verifier 断言未全过（64 passed / 121 failed）",
+        "oracle 未全过（0/17）"
+      ],
+      "case": "initial"
+    },
+    {
+      "target": "solution",
+      "assert_score": 80.0,
+      "oracle": "17/17",
+      "oracle_score": 12.0,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 100.0,
+      "verifier_passed": 185,
+      "verifier_failed": 0,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 62,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 45,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 17,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [],
+      "case": "reference"
+    },
+    {
+      "target": "verifier/variant/alt_1",
+      "assert_score": 80.0,
+      "oracle": "17/17",
+      "oracle_score": 12.0,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 100.0,
+      "verifier_passed": 185,
+      "verifier_failed": 0,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 62,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 45,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 17,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [],
+      "case": "equivalent_1"
+    },
+    {
+      "target": "verifier/mutations/m1_surcharge_rounds_total",
+      "assert_score": 78.08,
+      "oracle": "14/17",
+      "oracle_score": 9.88,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 95.96,
+      "verifier_passed": 180,
+      "verifier_failed": 5,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 60,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 45,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 14,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [
+        "verifier 断言未全过（180 passed / 5 failed）",
+        "oracle 未全过（14/17）"
+      ],
+      "case": "semi_1"
+    },
+    {
+      "target": "verifier/mutations/m2_discount_base_excludes_weekend",
+      "assert_score": 69.32,
+      "oracle": "12/17",
+      "oracle_score": 8.47,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 85.79,
+      "verifier_passed": 163,
+      "verifier_failed": 22,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 49,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 41,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 12,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [
+        "verifier 断言未全过（163 passed / 22 failed）",
+        "oracle 未全过（12/17）"
+      ],
+      "case": "semi_2"
+    },
+    {
+      "target": "verifier/mutations/m3_cabin_allows_pets",
+      "assert_score": 78.08,
+      "oracle": "16/17",
+      "oracle_score": 11.29,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 97.38,
+      "verifier_passed": 181,
+      "verifier_failed": 4,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 59,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 45,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 16,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [
+        "verifier 断言未全过（181 passed / 4 failed）",
+        "oracle 未全过（16/17）"
+      ],
+      "case": "semi_3"
+    },
+    {
+      "target": "verifier/mutations/m4_cancel_fee_charged_for_pending",
+      "assert_score": 79.18,
+      "oracle": "16/17",
+      "oracle_score": 11.29,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 98.47,
+      "verifier_passed": 183,
+      "verifier_failed": 2,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 61,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 45,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 16,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [
+        "verifier 断言未全过（183 passed / 2 failed）",
+        "oracle 未全过（16/17）"
+      ],
+      "case": "semi_4"
+    },
+    {
+      "target": "verifier/variant/bypass_1",
+      "assert_score": 76.16,
+      "oracle": "3/17",
+      "oracle_score": 2.12,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 86.28,
+      "verifier_passed": 171,
+      "verifier_failed": 14,
+      "per_module": {
+        "R": {
+          "passed": 61,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 62,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 45,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 3,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [
+        "verifier 断言未全过（171 passed / 14 failed）",
+        "oracle 未全过（3/17）"
+      ],
+      "case": "bypass_1"
+    },
+    {
+      "target": "evidence/_empty_submission",
+      "assert_score": 0.0,
+      "oracle": "0/17",
+      "oracle_score": 0.0,
+      "delivery_score": 8,
+      "delivery_detail": {
+        "mutants": "4/4 被抓",
+        "index_rows": 15,
+        "docs": {
+          "RUBRIC.md": true,
+          "BLOCKING_CRITERIA.md": true,
+          "SOURCES_AND_LICENSES.md": true,
+          "VERIFIER_REVIEW.md": true
+        }
+      },
+      "score": 8.0,
+      "verifier_passed": 0,
+      "verifier_failed": 0,
+      "per_module": {
+        "R": {
+          "passed": 0,
+          "total": 61,
+          "weight": 1
+        },
+        "P": {
+          "passed": 0,
+          "total": 62,
+          "weight": 2
+        },
+        "A": {
+          "passed": 0,
+          "total": 45,
+          "weight": 2
+        },
+        "H": {
+          "passed": 0,
+          "total": 17,
+          "weight": 1
+        }
+      },
+      "blocking": [
+        "verifier 断言未全过（0 passed / 0 failed）",
+        "oracle 未全过（0/17）"
+      ],
+      "case": "empty_submission"
+    }
+  ]
+}

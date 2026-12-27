@@ -1,0 +1,3591 @@
+# date: 2026-12-27T10:56:22+08:00
+# cmd : python3 verifier/run_verifier.py starter
+---
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFF [ 38%]
+FFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................... [ 77%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+________________ test_create_response_carries_new_field[pets-0] ________________
+
+api = <vlib.Api object at 0x7fe32b8a0ce0>, key = 'pets', expected = 0
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 pets
+E       assert 'pets' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+______________ test_create_response_carries_new_field[source-web] ______________
+
+api = <vlib.Api object at 0x7fe32b852ea0>, key = 'source', expected = 'web'
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 source
+E       assert 'source' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+___________ test_create_response_carries_new_field[weekend_nights-0] ___________
+
+api = <vlib.Api object at 0x7fe32b6c2c60>, key = 'weekend_nights', expected = 0
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 weekend_nights
+E       assert 'weekend_nights' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+_____________ test_create_response_carries_new_field[pet_fee-0.00] _____________
+
+api = <vlib.Api object at 0x7fe32b6c3710>, key = 'pet_fee', expected = '0.00'
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 pet_fee
+E       assert 'pet_fee' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+__________ test_create_response_carries_new_field[cleaning_fee-0.00] ___________
+
+api = <vlib.Api object at 0x7fe32b6d3bc0>, key = 'cleaning_fee'
+expected = '0.00'
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 cleaning_fee
+E       assert 'cleaning_fee' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+_________ test_create_response_carries_new_field[discount_amount-0.00] _________
+
+api = <vlib.Api object at 0x7fe32b6d1b20>, key = 'discount_amount'
+expected = '0.00'
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 discount_amount
+E       assert 'discount_amount' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+_____________ test_create_response_carries_new_field[total-240.00] _____________
+
+api = <vlib.Api object at 0x7fe32b73c200>, key = 'total', expected = '240.00'
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 total
+E       assert 'total' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+________ test_create_response_carries_new_field[cancellation_fee-0.00] _________
+
+api = <vlib.Api object at 0x7fe32b73d850>, key = 'cancellation_fee'
+expected = '0.00'
+
+    @pytest.mark.parametrize("key,expected", NEW_FIELDS)
+    def test_create_response_carries_new_field(api, key, expected):
+        """建单响应（以及随后的详情）必须回显 8 个新字段。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert key in data, "建单响应缺少字段 %s" % key
+E       AssertionError: 建单响应缺少字段 cancellation_fee
+E       assert 'cancellation_fee' in {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+
+../verifier/test_cr2026_02_api.py:46: AssertionError
+_____________________ test_booking_detail_carries_charges ______________________
+
+api = <vlib.Api object at 0x7fe32b73f470>
+
+    def test_booking_detail_carries_charges(api):
+        created = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=7, pets=1)
+        detail = api.detail(created["booking_no"]).json()
+>       assert_amounts(
+            detail,
+            weekend_nights=2,
+            subtotal="900.00",
+            discount_amount="90.00",
+            pet_fee="210.00",
+            cleaning_fee="0.00",
+            total="1020.00",
+        )
+
+../verifier/test_cr2026_02_api.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '900.00', 'discount_amount': '90.00', 'pet_fee': '210.00', ...}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+________________________ test_list_item_carries_charges ________________________
+
+api = <vlib.Api object at 0x7fe32b7544d0>
+
+    def test_list_item_carries_charges(api):
+        api.create_ok(campsite_code="C-01", check_in_date=MON, nights=7)
+        item = api.list().json()["results"][0]
+>       assert_amounts(
+            item,
+            subtotal="2850.00",
+            discount_amount="285.00",
+            cleaning_fee="80.00",
+            total="2645.00",
+        )
+
+../verifier/test_cr2026_02_api.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '2850.00', 'discount_amount': '285.00', 'cleaning_fee': '80.00', 'total': '2645.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 2850.00，实得 2660.00
+
+../verifier/vlib.py:53: AssertionError
+_____________________ test_new_fields_are_persisted_in_db ______________________
+
+api = <vlib.Api object at 0x7fe32b7546e0>
+
+    def test_new_fields_are_persisted_in_db(api):
+        """金额落库：直接读 camp_booking 表（模型由 apps.get_model 取得），比对建单响应。"""
+        created = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=7, pets=1)
+        Booking = apps.get_model("camp", "Booking")
+        row = Booking.objects.get(booking_no=created["booking_no"])
+>       assert str(row.total) == "1020.00"
+                   ^^^^^^^^^
+E       AttributeError: 'Booking' object has no attribute 'total'
+
+../verifier/test_cr2026_02_api.py:81: AttributeError
+_________________________ test_migration_0002_applied __________________________
+
+db = None
+
+    def test_migration_0002_applied(db):
+        applied = [
+            name
+            for app_label, name in MigrationRecorder.Migration.objects.values_list(
+                "app", "name"
+            )
+            if app_label == "camp"
+        ]
+>       assert any(name.startswith("0002") for name in applied), "camp 的 0002 迁移未应用：%s" % applied
+E       AssertionError: camp 的 0002 迁移未应用：['0001_initial']
+E       assert False
+E        +  where False = any(<generator object test_migration_0002_applied.<locals>.<genexpr> at 0x7fe32b72e5a0>)
+
+../verifier/test_cr2026_02_api.py:100: AssertionError
+______________________ test_booking_table_has_new_columns ______________________
+
+db = None
+
+    def test_booking_table_has_new_columns(db):
+        with connection.cursor() as cursor:
+            description = connection.introspection.get_table_description(cursor, "camp_booking")
+        columns = {column.name for column in description}
+        missing = [name for name in NEW_COLUMNS if name not in columns]
+>       assert not missing, "camp_booking 缺列：%s" % missing
+E       AssertionError: camp_booking 缺列：['pets', 'source', 'weekend_nights', 'pet_fee', 'cleaning_fee', 'discount_amount', 'total', 'cancellation_fee']
+E       assert not ['pets', 'source', 'weekend_nights', 'pet_fee', 'cleaning_fee', 'discount_amount', ...]
+
+../verifier/test_cr2026_02_api.py:108: AssertionError
+_________________________ test_source_defaults_to_web __________________________
+
+api = <vlib.Api object at 0x7fe32b6d02f0>
+
+    def test_source_defaults_to_web(api):
+        data = api.create_ok()
+>       assert data["source"] == "web"
+               ^^^^^^^^^^^^^^
+E       KeyError: 'source'
+
+../verifier/test_cr2026_02_api.py:116: KeyError
+______________________ test_source_null_falls_back_to_web ______________________
+
+api = <vlib.Api object at 0x7fe32b6c34d0>
+
+    def test_source_null_falls_back_to_web(api):
+        data = api.create_ok(source=None)
+>       assert data["source"] == "web"
+               ^^^^^^^^^^^^^^
+E       KeyError: 'source'
+
+../verifier/test_cr2026_02_api.py:121: KeyError
+___________________ test_source_accepts_known_channels[web] ____________________
+
+api = <vlib.Api object at 0x7fe32b6c1a90>, code = 'web'
+
+    @pytest.mark.parametrize("code", ["web", "phone", "walkin"])
+    def test_source_accepts_known_channels(api, code):
+        data = api.create_ok(source=code)
+>       assert data["source"] == code
+               ^^^^^^^^^^^^^^
+E       KeyError: 'source'
+
+../verifier/test_cr2026_02_api.py:127: KeyError
+__________________ test_source_accepts_known_channels[phone] ___________________
+
+api = <vlib.Api object at 0x7fe32b757620>, code = 'phone'
+
+    @pytest.mark.parametrize("code", ["web", "phone", "walkin"])
+    def test_source_accepts_known_channels(api, code):
+        data = api.create_ok(source=code)
+>       assert data["source"] == code
+               ^^^^^^^^^^^^^^
+E       KeyError: 'source'
+
+../verifier/test_cr2026_02_api.py:127: KeyError
+__________________ test_source_accepts_known_channels[walkin] __________________
+
+api = <vlib.Api object at 0x7fe32b757980>, code = 'walkin'
+
+    @pytest.mark.parametrize("code", ["web", "phone", "walkin"])
+    def test_source_accepts_known_channels(api, code):
+        data = api.create_ok(source=code)
+>       assert data["source"] == code
+               ^^^^^^^^^^^^^^
+E       KeyError: 'source'
+
+../verifier/test_cr2026_02_api.py:127: KeyError
+__________________ test_source_rejects_unknown_channel[kiosk] __________________
+
+api = <vlib.Api object at 0x7fe32b720950>, bad_source = 'kiosk'
+
+    @pytest.mark.parametrize("bad_source", ["kiosk", "WEB", "", 123])
+    def test_source_rejects_unknown_channel(api, bad_source):
+>       assert_error(api.create(source=bad_source), 400, "INVALID_SOURCE")
+
+../verifier/test_cr2026_02_api.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_SOURCE'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+___________________ test_source_rejects_unknown_channel[WEB] ___________________
+
+api = <vlib.Api object at 0x7fe32b7219a0>, bad_source = 'WEB'
+
+    @pytest.mark.parametrize("bad_source", ["kiosk", "WEB", "", 123])
+    def test_source_rejects_unknown_channel(api, bad_source):
+>       assert_error(api.create(source=bad_source), 400, "INVALID_SOURCE")
+
+../verifier/test_cr2026_02_api.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_SOURCE'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+____________________ test_source_rejects_unknown_channel[] _____________________
+
+api = <vlib.Api object at 0x7fe32b757020>, bad_source = ''
+
+    @pytest.mark.parametrize("bad_source", ["kiosk", "WEB", "", 123])
+    def test_source_rejects_unknown_channel(api, bad_source):
+>       assert_error(api.create(source=bad_source), 400, "INVALID_SOURCE")
+
+../verifier/test_cr2026_02_api.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_SOURCE'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+___________________ test_source_rejects_unknown_channel[123] ___________________
+
+api = <vlib.Api object at 0x7fe32b6c3cb0>, bad_source = 123
+
+    @pytest.mark.parametrize("bad_source", ["kiosk", "WEB", "", 123])
+    def test_source_rejects_unknown_channel(api, bad_source):
+>       assert_error(api.create(source=bad_source), 400, "INVALID_SOURCE")
+
+../verifier/test_cr2026_02_api.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_SOURCE'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+______________________ test_pets_validated_before_source _______________________
+
+api = <vlib.Api object at 0x7fe32b6d3800>
+
+    def test_pets_validated_before_source(api):
+        """校验顺序：宠物数（⑥）先于渠道（⑦）。"""
+>       assert_error(api.create(pets=9, source="kiosk"), 400, "INVALID_PETS")
+
+../verifier/test_cr2026_02_api.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_PETS'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+________________ test_list_filters[source=phone-expected_nos0] _________________
+
+api = <vlib.Api object at 0x7fe32b73f110>, query = 'source=phone'
+expected_nos = ['BK-0001']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 source=phone 条数不符
+E       assert 4 == 1
+E        +  where 1 = len(['BK-0001'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+________________ test_list_filters[source=walkin-expected_nos1] ________________
+
+api = <vlib.Api object at 0x7fe32b73c8c0>, query = 'source=walkin'
+expected_nos = ['BK-0003']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 source=walkin 条数不符
+E       assert 4 == 1
+E        +  where 1 = len(['BK-0003'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+_________________ test_list_filters[source=web-expected_nos2] __________________
+
+api = <vlib.Api object at 0x7fe32b722840>, query = 'source=web'
+expected_nos = ['BK-0002', 'BK-0004']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 source=web 条数不符
+E       assert 4 == 2
+E        +  where 2 = len(['BK-0002', 'BK-0004'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+_________________ test_list_filters[zone=cabin-expected_nos3] __________________
+
+api = <vlib.Api object at 0x7fe32b78a960>, query = 'zone=cabin'
+expected_nos = ['BK-0004']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 zone=cabin 条数不符
+E       assert 4 == 1
+E        +  where 1 = len(['BK-0004'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+___________________ test_list_filters[zone=rv-expected_nos4] ___________________
+
+api = <vlib.Api object at 0x7fe32b7884d0>, query = 'zone=rv'
+expected_nos = ['BK-0003']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 zone=rv 条数不符
+E       assert 4 == 1
+E        +  where 1 = len(['BK-0003'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+__________________ test_list_filters[zone=tent-expected_nos5] __________________
+
+api = <vlib.Api object at 0x7fe32b78b830>, query = 'zone=tent'
+expected_nos = ['BK-0001', 'BK-0002']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 zone=tent 条数不符
+E       assert 4 == 2
+E        +  where 2 = len(['BK-0001', 'BK-0002'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+__________ test_list_filters[zone=tent&status=pending-expected_nos6] ___________
+
+api = <vlib.Api object at 0x7fe32b722840>, query = 'zone=tent&status=pending'
+expected_nos = ['BK-0001', 'BK-0002']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 zone=tent&status=pending 条数不符
+E       assert 4 == 2
+E        +  where 2 = len(['BK-0001', 'BK-0002'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+__________ test_list_filters[check_in_from=2027-04-02-expected_nos7] ___________
+
+api = <vlib.Api object at 0x7fe32b73ef90>, query = 'check_in_from=2027-04-02'
+expected_nos = []
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 check_in_from=2027-04-02 条数不符
+E       assert 4 == 0
+E        +  where 0 = len([])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+___________ test_list_filters[check_in_to=2027-03-31-expected_nos8] ____________
+
+api = <vlib.Api object at 0x7fe32b721280>, query = 'check_in_to=2027-03-31'
+expected_nos = []
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 check_in_to=2027-03-31 条数不符
+E       assert 4 == 0
+E        +  where 0 = len([])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+___________ test_list_filters[zone=cabin&source=web-expected_nos10] ____________
+
+api = <vlib.Api object at 0x7fe32b7482f0>, query = 'zone=cabin&source=web'
+expected_nos = ['BK-0004']
+
+    @pytest.mark.parametrize(
+        "query,expected_nos",
+        [
+            ("source=phone", ["BK-0001"]),
+            ("source=walkin", ["BK-0003"]),
+            ("source=web", ["BK-0002", "BK-0004"]),
+            ("zone=cabin", ["BK-0004"]),
+            ("zone=rv", ["BK-0003"]),
+            ("zone=tent", ["BK-0001", "BK-0002"]),
+            ("zone=tent&status=pending", ["BK-0001", "BK-0002"]),
+            ("check_in_from=2027-04-02", []),
+            ("check_in_to=2027-03-31", []),
+            ("check_in_from=2027-04-01&check_in_to=2027-04-01", ["BK-0001", "BK-0002", "BK-0003", "BK-0004"]),
+            ("zone=cabin&source=web", ["BK-0004"]),
+        ],
+    )
+    def test_list_filters(api, query, expected_nos):
+        _four_bookings(api)
+        resp = api.list(query)
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert data["count"] == len(expected_nos), "过滤 %s 条数不符" % query
+E       AssertionError: 过滤 zone=cabin&source=web 条数不符
+E       assert 4 == 1
+E        +  where 1 = len(['BK-0004'])
+
+../verifier/test_cr2026_02_api.py:175: AssertionError
+____________ test_list_filter_invalid_date[check_in_from=2027-4-1] _____________
+
+api = <vlib.Api object at 0x7fe32b7481d0>, query = 'check_in_from=2027-4-1'
+
+    @pytest.mark.parametrize(
+        "query", ["check_in_from=2027-4-1", "check_in_to=oops", "check_in_from=2027-13-01"]
+    )
+    def test_list_filter_invalid_date(api, query):
+>       assert_error(api.list(query), 400, "INVALID_DATE")
+
+../verifier/test_cr2026_02_api.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=200, "application/json">, status = 400
+code = 'INVALID_DATE'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 200
+
+../verifier/vlib.py:42: AssertionError
+_______________ test_list_filter_invalid_date[check_in_to=oops] ________________
+
+api = <vlib.Api object at 0x7fe32b74bc20>, query = 'check_in_to=oops'
+
+    @pytest.mark.parametrize(
+        "query", ["check_in_from=2027-4-1", "check_in_to=oops", "check_in_from=2027-13-01"]
+    )
+    def test_list_filter_invalid_date(api, query):
+>       assert_error(api.list(query), 400, "INVALID_DATE")
+
+../verifier/test_cr2026_02_api.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=200, "application/json">, status = 400
+code = 'INVALID_DATE'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 200
+
+../verifier/vlib.py:42: AssertionError
+___________ test_list_filter_invalid_date[check_in_from=2027-13-01] ____________
+
+api = <vlib.Api object at 0x7fe32b60cf50>, query = 'check_in_from=2027-13-01'
+
+    @pytest.mark.parametrize(
+        "query", ["check_in_from=2027-4-1", "check_in_to=oops", "check_in_from=2027-13-01"]
+    )
+    def test_list_filter_invalid_date(api, query):
+>       assert_error(api.list(query), 400, "INVALID_DATE")
+
+../verifier/test_cr2026_02_api.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=200, "application/json">, status = 400
+code = 'INVALID_DATE'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 200
+
+../verifier/vlib.py:42: AssertionError
+______________________________ test_summary_empty ______________________________
+
+api = <vlib.Api object at 0x7fe32b74a720>
+
+    def test_summary_empty(api):
+        resp = api.summary()
+>       assert resp.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+../verifier/test_cr2026_02_api.py:191: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Not Found: /api/camp/summary/
+_____________________ test_summary_aggregates_across_zones _____________________
+
+api = <vlib.Api object at 0x7fe32b748c50>
+
+    def test_summary_aggregates_across_zones(api):
+        api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2, pets=1)  # 240/0/60/0/300
+        api.create_ok(campsite_code="R-01", check_in_date=TUE, nights=2, pets=2)  # 400/0/120/0/520
+        api.create_ok(campsite_code="C-01", check_in_date=TUE, nights=2)          # 760/0/0/80/840
+>       data = api.summary().json()
+               ^^^^^^^^^^^^^^^^^^^^
+
+../verifier/test_cr2026_02_api.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.test.client.Client object at 0x7fe32b748dd0>
+response = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">
+extra = {}
+
+    def _parse_json(self, response, **extra):
+        if not hasattr(response, "_json"):
+            if not JSON_CONTENT_TYPE_RE.match(response.get("Content-Type")):
+>               raise ValueError(
+                    'Content-Type header is "%s", not "application/json"'
+                    % response.get("Content-Type")
+                )
+E               ValueError: Content-Type header is "text/html; charset=utf-8", not "application/json"
+
+/home/ubuntuuser/.hermes/hermes-agent/venv/lib/python3.12/site-packages/django/test/client.py:951: ValueError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Not Found: /api/camp/summary/
+_______________________ test_summary_excludes_cancelled ________________________
+
+api = <vlib.Api object at 0x7fe32b8a2330>
+
+    def test_summary_excludes_cancelled(api):
+        tent = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2, pets=1)
+        api.create_ok(campsite_code="R-01", check_in_date=TUE, nights=2, pets=2)
+        api.create_ok(campsite_code="C-01", check_in_date=TUE, nights=2)
+        assert api.action(tent["booking_no"], "cancel").status_code == 200
+>       data = api.summary().json()
+               ^^^^^^^^^^^^^^^^^^^^
+
+../verifier/test_cr2026_02_api.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.test.client.Client object at 0x7fe32b8a24b0>
+response = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">
+extra = {}
+
+    def _parse_json(self, response, **extra):
+        if not hasattr(response, "_json"):
+            if not JSON_CONTENT_TYPE_RE.match(response.get("Content-Type")):
+>               raise ValueError(
+                    'Content-Type header is "%s", not "application/json"'
+                    % response.get("Content-Type")
+                )
+E               ValueError: Content-Type header is "text/html; charset=utf-8", not "application/json"
+
+/home/ubuntuuser/.hermes/hermes-agent/venv/lib/python3.12/site-packages/django/test/client.py:951: ValueError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Not Found: /api/camp/summary/
+_________________________ test_summary_counts_discount _________________________
+
+api = <vlib.Api object at 0x7fe32b7577d0>
+
+    def test_summary_counts_discount(api):
+        api.create_ok(campsite_code="T-01", check_in_date=MON, nights=7, pets=1)
+>       data = api.summary().json()
+               ^^^^^^^^^^^^^^^^^^^^
+
+../verifier/test_cr2026_02_api.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.test.client.Client object at 0x7fe32b756cc0>
+response = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">
+extra = {}
+
+    def _parse_json(self, response, **extra):
+        if not hasattr(response, "_json"):
+            if not JSON_CONTENT_TYPE_RE.match(response.get("Content-Type")):
+>               raise ValueError(
+                    'Content-Type header is "%s", not "application/json"'
+                    % response.get("Content-Type")
+                )
+E               ValueError: Content-Type header is "text/html; charset=utf-8", not "application/json"
+
+/home/ubuntuuser/.hermes/hermes-agent/venv/lib/python3.12/site-packages/django/test/client.py:951: ValueError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Not Found: /api/camp/summary/
+_______________ test_summary_includes_all_non_cancelled_statuses _______________
+
+api = <vlib.Api object at 0x7fe32b755dc0>
+
+    def test_summary_includes_all_non_cancelled_statuses(api):
+        first = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+        second = api.create_ok(campsite_code="T-02", check_in_date=TUE, nights=2)
+        for action in ("confirm", "checkin", "checkout"):
+            assert api.action(first["booking_no"], action).status_code == 200
+        assert api.action(second["booking_no"], "confirm").status_code == 200
+>       data = api.summary().json()
+               ^^^^^^^^^^^^^^^^^^^^
+
+../verifier/test_cr2026_02_api.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.test.client.Client object at 0x7fe32b757e90>
+response = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">
+extra = {}
+
+    def _parse_json(self, response, **extra):
+        if not hasattr(response, "_json"):
+            if not JSON_CONTENT_TYPE_RE.match(response.get("Content-Type")):
+>               raise ValueError(
+                    'Content-Type header is "%s", not "application/json"'
+                    % response.get("Content-Type")
+                )
+E               ValueError: Content-Type header is "text/html; charset=utf-8", not "application/json"
+
+/home/ubuntuuser/.hermes/hermes-agent/venv/lib/python3.12/site-packages/django/test/client.py:951: ValueError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Not Found: /api/camp/summary/
+__________________________ test_summary_rejects_post ___________________________
+
+api = <vlib.Api object at 0x7fe32b6d1550>
+
+    def test_summary_rejects_post(api):
+>       assert_error(api.post(SUMMARY, {}), 405, "METHOD_NOT_ALLOWED")
+
+../verifier/test_cr2026_02_api.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">
+status = 405, code = 'METHOD_NOT_ALLOWED'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 405，实得 404
+
+../verifier/vlib.py:42: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Not Found: /api/camp/summary/
+__________________________ test_summary_response_keys __________________________
+
+api = <vlib.Api object at 0x7fe32b6c3c50>
+
+    def test_summary_response_keys(api):
+>       data = api.summary().json()
+               ^^^^^^^^^^^^^^^^^^^^
+
+../verifier/test_cr2026_02_api.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.test.client.Client object at 0x7fe32b6c37d0>
+response = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">
+extra = {}
+
+    def _parse_json(self, response, **extra):
+        if not hasattr(response, "_json"):
+            if not JSON_CONTENT_TYPE_RE.match(response.get("Content-Type")):
+>               raise ValueError(
+                    'Content-Type header is "%s", not "application/json"'
+                    % response.get("Content-Type")
+                )
+E               ValueError: Content-Type header is "text/html; charset=utf-8", not "application/json"
+
+/home/ubuntuuser/.hermes/hermes-agent/venv/lib/python3.12/site-packages/django/test/client.py:951: ValueError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Not Found: /api/camp/summary/
+___________ test_weekend_surcharge_cases[T-01-2027-03-05-1-1-150.00] ___________
+
+api = <vlib.Api object at 0x7fe32b757380>, code = 'T-01'
+check_in = '2027-03-05', nights = 1, weekend_nights = 1, subtotal = '150.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '150.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-01-2027-03-06-1-1-150.00] ___________
+
+api = <vlib.Api object at 0x7fe32b7572c0>, code = 'T-01'
+check_in = '2027-03-06', nights = 1, weekend_nights = 1, subtotal = '150.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '150.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-01-2027-03-07-1-0-120.00] ___________
+
+api = <vlib.Api object at 0x7fe32b749490>, code = 'T-01'
+check_in = '2027-03-07', nights = 1, weekend_nights = 0, subtotal = '120.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 0, 'subtotal': '120.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-01-2027-03-01-1-0-120.00] ___________
+
+api = <vlib.Api object at 0x7fe32b6d1b80>, code = 'T-01'
+check_in = '2027-03-01', nights = 1, weekend_nights = 0, subtotal = '120.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 0, 'subtotal': '120.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-01-2027-03-04-2-1-270.00] ___________
+
+api = <vlib.Api object at 0x7fe32b73deb0>, code = 'T-01'
+check_in = '2027-03-04', nights = 2, weekend_nights = 1, subtotal = '270.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '270.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-01-2027-03-06-2-1-270.00] ___________
+
+api = <vlib.Api object at 0x7fe32b721e50>, code = 'T-01'
+check_in = '2027-03-06', nights = 2, weekend_nights = 1, subtotal = '270.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '270.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-01-2027-03-07-5-0-600.00] ___________
+
+api = <vlib.Api object at 0x7fe32b6d1a00>, code = 'T-01'
+check_in = '2027-03-07', nights = 5, weekend_nights = 0, subtotal = '600.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 0, 'subtotal': '600.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-01-2027-03-01-5-1-630.00] ___________
+
+api = <vlib.Api object at 0x7fe32b74a870>, code = 'T-01'
+check_in = '2027-03-01', nights = 5, weekend_nights = 1, subtotal = '630.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '630.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+___________ test_weekend_surcharge_cases[T-02-2027-03-03-3-1-313.63] ___________
+
+api = <vlib.Api object at 0x7fe32b7549e0>, code = 'T-02'
+check_in = '2027-03-03', nights = 3, weekend_nights = 1, subtotal = '313.63'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,weekend_nights,subtotal",
+        [
+            # 周五 / 周六当晚各算一晚，加价 120.00 × 25% = 30.00
+            ("T-01", FRI, 1, 1, "150.00"),
+            ("T-01", SAT, 1, 1, "150.00"),
+            # 周日、周一入住不含周末
+            ("T-01", SUN, 1, 0, "120.00"),
+            ("T-01", MON, 1, 0, "120.00"),
+            # 周四入住 2 晚（周四 + 周五）→ 仅周五加价
+            ("T-01", THU, 2, 1, "270.00"),
+            # 周六入住 2 晚（周六 + 周日）→ 仅周六加价
+            ("T-01", SAT, 2, 1, "270.00"),
+            # 周日入住 5 晚（周日→周四）→ 无周末
+            ("T-01", SUN, 5, 0, "600.00"),
+            # 周一入住 5 晚（周一→周五）→ 周五 1 晚
+            ("T-01", MON, 5, 1, "630.00"),
+            # 周三入住 3 晚（周三、周四、周五）→ 周五 1 晚：289.50 + 24.13
+            ("T-02", "2027-03-03", 3, 1, "313.63"),
+        ],
+    )
+    def test_weekend_surcharge_cases(api, code, check_in, nights, weekend_nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights, guests=2)
+>       assert_amounts(data, weekend_nights=weekend_nights, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '313.63'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_____________________ test_weekend_nights_counted_not_days _____________________
+
+api = <vlib.Api object at 0x7fe32b721460>
+
+    def test_weekend_nights_counted_not_days(api):
+        """周六入住 3 晚（周六、周日、周一）：只有周六 1 晚算周末。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=SAT, nights=3)
+>       assert_amounts(data, weekend_nights=1, subtotal="390.00")
+
+../verifier/test_cr2026_02_pricing.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '390.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+__________________ test_weekend_surcharge_per_night_rounding ___________________
+
+api = <vlib.Api object at 0x7fe32b722c30>
+
+    def test_weekend_surcharge_per_night_rounding(api):
+        """T-02 每晚 96.50：25% = 24.125 → q2 得 24.13；两晚周末 2 × 24.13 = 48.26，
+        小计 193.00 + 48.26 = 241.26（若按整段 193.00 × 25% 得 48.25 → 241.25，属错法）。"""
+        data = api.create_ok(campsite_code="T-02", check_in_date=FRI, nights=2)
+>       assert_amounts(data, weekend_nights=2, subtotal="241.26", total="241.26")
+
+../verifier/test_cr2026_02_pricing.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '241.26', 'total': '241.26'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_________ test_weekend_surcharge_other_fees[R-03-2027-03-05-1-257.19] __________
+
+api = <vlib.Api object at 0x7fe32b78a600>, code = 'R-03'
+check_in = '2027-03-05', nights = 1, subtotal = '257.19'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal",
+        [
+            ("R-03", FRI, 1, "257.19"),  # 205.75 + q2(51.4375)=51.44
+            ("R-02", SAT, 1, "210.00"),  # 168.00 + 42.00
+            ("T-04", FRI, 1, "118.75"),  # 95.00 + 23.75
+            ("T-03", FRI, 1, "187.50"),  # 150.00 + 37.50
+            ("R-01", SAT, 2, "450.00"),  # 200.00 × 2 + 50.00 × 1（周六 + 周日，仅周六加价）
+        ],
+    )
+    def test_weekend_surcharge_other_fees(api, code, check_in, nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-03', 'name': '林下', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '257.19'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 257.19，实得 205.75
+
+../verifier/vlib.py:53: AssertionError
+_________ test_weekend_surcharge_other_fees[R-02-2027-03-06-1-210.00] __________
+
+api = <vlib.Api object at 0x7fe32b754b90>, code = 'R-02'
+check_in = '2027-03-06', nights = 1, subtotal = '210.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal",
+        [
+            ("R-03", FRI, 1, "257.19"),  # 205.75 + q2(51.4375)=51.44
+            ("R-02", SAT, 1, "210.00"),  # 168.00 + 42.00
+            ("T-04", FRI, 1, "118.75"),  # 95.00 + 23.75
+            ("T-03", FRI, 1, "187.50"),  # 150.00 + 37.50
+            ("R-01", SAT, 2, "450.00"),  # 200.00 × 2 + 50.00 × 1（周六 + 周日，仅周六加价）
+        ],
+    )
+    def test_weekend_surcharge_other_fees(api, code, check_in, nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-02', 'name': '石滩', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '210.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 210.00，实得 168.00
+
+../verifier/vlib.py:53: AssertionError
+_________ test_weekend_surcharge_other_fees[T-04-2027-03-05-1-118.75] __________
+
+api = <vlib.Api object at 0x7fe32b6c17f0>, code = 'T-04'
+check_in = '2027-03-05', nights = 1, subtotal = '118.75'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal",
+        [
+            ("R-03", FRI, 1, "257.19"),  # 205.75 + q2(51.4375)=51.44
+            ("R-02", SAT, 1, "210.00"),  # 168.00 + 42.00
+            ("T-04", FRI, 1, "118.75"),  # 95.00 + 23.75
+            ("T-03", FRI, 1, "187.50"),  # 150.00 + 37.50
+            ("R-01", SAT, 2, "450.00"),  # 200.00 × 2 + 50.00 × 1（周六 + 周日，仅周六加价）
+        ],
+    )
+    def test_weekend_surcharge_other_fees(api, code, check_in, nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-04', 'name': '野径', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '118.75'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 118.75，实得 95.00
+
+../verifier/vlib.py:53: AssertionError
+_________ test_weekend_surcharge_other_fees[T-03-2027-03-05-1-187.50] __________
+
+api = <vlib.Api object at 0x7fe32b73f710>, code = 'T-03'
+check_in = '2027-03-05', nights = 1, subtotal = '187.50'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal",
+        [
+            ("R-03", FRI, 1, "257.19"),  # 205.75 + q2(51.4375)=51.44
+            ("R-02", SAT, 1, "210.00"),  # 168.00 + 42.00
+            ("T-04", FRI, 1, "118.75"),  # 95.00 + 23.75
+            ("T-03", FRI, 1, "187.50"),  # 150.00 + 37.50
+            ("R-01", SAT, 2, "450.00"),  # 200.00 × 2 + 50.00 × 1（周六 + 周日，仅周六加价）
+        ],
+    )
+    def test_weekend_surcharge_other_fees(api, code, check_in, nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-03', 'name': '云台', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '187.50'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 187.50，实得 150.00
+
+../verifier/vlib.py:53: AssertionError
+_________ test_weekend_surcharge_other_fees[R-01-2027-03-06-2-450.00] __________
+
+api = <vlib.Api object at 0x7fe32b78a810>, code = 'R-01'
+check_in = '2027-03-06', nights = 2, subtotal = '450.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal",
+        [
+            ("R-03", FRI, 1, "257.19"),  # 205.75 + q2(51.4375)=51.44
+            ("R-02", SAT, 1, "210.00"),  # 168.00 + 42.00
+            ("T-04", FRI, 1, "118.75"),  # 95.00 + 23.75
+            ("T-03", FRI, 1, "187.50"),  # 150.00 + 37.50
+            ("R-01", SAT, 2, "450.00"),  # 200.00 × 2 + 50.00 × 1（周六 + 周日，仅周六加价）
+        ],
+    )
+    def test_weekend_surcharge_other_fees(api, code, check_in, nights, subtotal):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, subtotal=subtotal)
+
+../verifier/test_cr2026_02_pricing.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-01', 'name': '青坪', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '450.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 450.00，实得 400.00
+
+../verifier/vlib.py:53: AssertionError
+____________ test_weekend_surcharge_does_not_leak_to_weekday_nights ____________
+
+api = <vlib.Api object at 0x7fe32b78af30>
+
+    def test_weekend_surcharge_does_not_leak_to_weekday_nights(api):
+        """周日入住 6 晚（周日→周五）只加周五 1 晚：120.00 × 6 + 30.00 = 750.00。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=SUN, nights=6, guests=2)
+>       assert_amounts(data, weekend_nights=1, subtotal="750.00", discount_amount="0.00")
+
+../verifier/test_cr2026_02_pricing.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 1, 'subtotal': '750.00', 'discount_amount': '0.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+__________ test_long_stay_discount_thresholds[6-2-780.00-0.00-780.00] __________
+
+api = <vlib.Api object at 0x7fe32b60d850>, nights = 6, weekend_nights = 2
+subtotal = '780.00', discount = '0.00', total = '780.00'
+
+    @pytest.mark.parametrize(
+        "nights,weekend_nights,subtotal,discount,total",
+        [
+            (6, 2, "780.00", "0.00", "780.00"),      # 6 晚不享受折扣（阀值下沿）
+            (7, 2, "900.00", "90.00", "810.00"),     # 7 晚起 10%
+            (8, 2, "1020.00", "102.00", "918.00"),
+            (13, 4, "1680.00", "168.00", "1512.00"),  # 13 晚仍是 10%
+            (14, 4, "1800.00", "270.00", "1530.00"),  # 14 晚起 15%
+        ],
+    )
+    def test_long_stay_discount_thresholds(api, nights, weekend_nights, subtotal, discount, total):
+        data = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=nights, guests=2)
+>       assert_amounts(
+            data,
+            weekend_nights=weekend_nights,
+            subtotal=subtotal,
+            discount_amount=discount,
+            total=total,
+        )
+
+../verifier/test_cr2026_02_pricing.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '780.00', 'discount_amount': '0.00', 'total': '780.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_________ test_long_stay_discount_thresholds[7-2-900.00-90.00-810.00] __________
+
+api = <vlib.Api object at 0x7fe32b73ea20>, nights = 7, weekend_nights = 2
+subtotal = '900.00', discount = '90.00', total = '810.00'
+
+    @pytest.mark.parametrize(
+        "nights,weekend_nights,subtotal,discount,total",
+        [
+            (6, 2, "780.00", "0.00", "780.00"),      # 6 晚不享受折扣（阀值下沿）
+            (7, 2, "900.00", "90.00", "810.00"),     # 7 晚起 10%
+            (8, 2, "1020.00", "102.00", "918.00"),
+            (13, 4, "1680.00", "168.00", "1512.00"),  # 13 晚仍是 10%
+            (14, 4, "1800.00", "270.00", "1530.00"),  # 14 晚起 15%
+        ],
+    )
+    def test_long_stay_discount_thresholds(api, nights, weekend_nights, subtotal, discount, total):
+        data = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=nights, guests=2)
+>       assert_amounts(
+            data,
+            weekend_nights=weekend_nights,
+            subtotal=subtotal,
+            discount_amount=discount,
+            total=total,
+        )
+
+../verifier/test_cr2026_02_pricing.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '900.00', 'discount_amount': '90.00', 'total': '810.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+________ test_long_stay_discount_thresholds[8-2-1020.00-102.00-918.00] _________
+
+api = <vlib.Api object at 0x7fe32b74a870>, nights = 8, weekend_nights = 2
+subtotal = '1020.00', discount = '102.00', total = '918.00'
+
+    @pytest.mark.parametrize(
+        "nights,weekend_nights,subtotal,discount,total",
+        [
+            (6, 2, "780.00", "0.00", "780.00"),      # 6 晚不享受折扣（阀值下沿）
+            (7, 2, "900.00", "90.00", "810.00"),     # 7 晚起 10%
+            (8, 2, "1020.00", "102.00", "918.00"),
+            (13, 4, "1680.00", "168.00", "1512.00"),  # 13 晚仍是 10%
+            (14, 4, "1800.00", "270.00", "1530.00"),  # 14 晚起 15%
+        ],
+    )
+    def test_long_stay_discount_thresholds(api, nights, weekend_nights, subtotal, discount, total):
+        data = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=nights, guests=2)
+>       assert_amounts(
+            data,
+            weekend_nights=weekend_nights,
+            subtotal=subtotal,
+            discount_amount=discount,
+            total=total,
+        )
+
+../verifier/test_cr2026_02_pricing.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '1020.00', 'discount_amount': '102.00', 'total': '918.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_______ test_long_stay_discount_thresholds[13-4-1680.00-168.00-1512.00] ________
+
+api = <vlib.Api object at 0x7fe32b721250>, nights = 13, weekend_nights = 4
+subtotal = '1680.00', discount = '168.00', total = '1512.00'
+
+    @pytest.mark.parametrize(
+        "nights,weekend_nights,subtotal,discount,total",
+        [
+            (6, 2, "780.00", "0.00", "780.00"),      # 6 晚不享受折扣（阀值下沿）
+            (7, 2, "900.00", "90.00", "810.00"),     # 7 晚起 10%
+            (8, 2, "1020.00", "102.00", "918.00"),
+            (13, 4, "1680.00", "168.00", "1512.00"),  # 13 晚仍是 10%
+            (14, 4, "1800.00", "270.00", "1530.00"),  # 14 晚起 15%
+        ],
+    )
+    def test_long_stay_discount_thresholds(api, nights, weekend_nights, subtotal, discount, total):
+        data = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=nights, guests=2)
+>       assert_amounts(
+            data,
+            weekend_nights=weekend_nights,
+            subtotal=subtotal,
+            discount_amount=discount,
+            total=total,
+        )
+
+../verifier/test_cr2026_02_pricing.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 4, 'subtotal': '1680.00', 'discount_amount': '168.00', 'total': '1512.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_______ test_long_stay_discount_thresholds[14-4-1800.00-270.00-1530.00] ________
+
+api = <vlib.Api object at 0x7fe32b60cb30>, nights = 14, weekend_nights = 4
+subtotal = '1800.00', discount = '270.00', total = '1530.00'
+
+    @pytest.mark.parametrize(
+        "nights,weekend_nights,subtotal,discount,total",
+        [
+            (6, 2, "780.00", "0.00", "780.00"),      # 6 晚不享受折扣（阀值下沿）
+            (7, 2, "900.00", "90.00", "810.00"),     # 7 晚起 10%
+            (8, 2, "1020.00", "102.00", "918.00"),
+            (13, 4, "1680.00", "168.00", "1512.00"),  # 13 晚仍是 10%
+            (14, 4, "1800.00", "270.00", "1530.00"),  # 14 晚起 15%
+        ],
+    )
+    def test_long_stay_discount_thresholds(api, nights, weekend_nights, subtotal, discount, total):
+        data = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=nights, guests=2)
+>       assert_amounts(
+            data,
+            weekend_nights=weekend_nights,
+            subtotal=subtotal,
+            discount_amount=discount,
+            total=total,
+        )
+
+../verifier/test_cr2026_02_pricing.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 4, 'subtotal': '1800.00', 'discount_amount': '270.00', 'total': '1530.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+________________ test_discount_base_includes_weekend_surcharge _________________
+
+api = <vlib.Api object at 0x7fe32b680560>
+
+    def test_discount_base_includes_weekend_surcharge(api):
+        """7 晚：折扣基数取含周末加价的小计 900.00，而不是 840.00 的基础房费。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=7)
+>       assert_amounts(data, subtotal="900.00", discount_amount="90.00", total="810.00")
+
+../verifier/test_cr2026_02_pricing.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '900.00', 'discount_amount': '90.00', 'total': '810.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 900.00，实得 840.00
+
+../verifier/vlib.py:53: AssertionError
+_______________ test_discount_rounding[T-02-723.76-72.38-651.38] _______________
+
+api = <vlib.Api object at 0x7fe32b682930>, code = 'T-02', subtotal = '723.76'
+discount = '72.38', total = '651.38'
+
+    @pytest.mark.parametrize(
+        "code,subtotal,discount,total",
+        [
+            ("T-02", "723.76", "72.38", "651.38"),     # q2(723.76 × 0.10) = 72.376 → 72.38
+            ("R-03", "1543.13", "154.31", "1388.82"),  # q2(154.313) → 154.31，向下
+        ],
+    )
+    def test_discount_rounding(api, code, subtotal, discount, total):
+        data = api.create_ok(campsite_code=code, check_in_date=MON, nights=7)
+>       assert_amounts(data, subtotal=subtotal, discount_amount=discount, total=total)
+
+../verifier/test_cr2026_02_pricing.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '723.76', 'discount_amount': '72.38', 'total': '651.38'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 723.76，实得 675.50
+
+../verifier/vlib.py:53: AssertionError
+_____________ test_discount_rounding[R-03-1543.13-154.31-1388.82] ______________
+
+api = <vlib.Api object at 0x7fe32b60c7a0>, code = 'R-03', subtotal = '1543.13'
+discount = '154.31', total = '1388.82'
+
+    @pytest.mark.parametrize(
+        "code,subtotal,discount,total",
+        [
+            ("T-02", "723.76", "72.38", "651.38"),     # q2(723.76 × 0.10) = 72.376 → 72.38
+            ("R-03", "1543.13", "154.31", "1388.82"),  # q2(154.313) → 154.31，向下
+        ],
+    )
+    def test_discount_rounding(api, code, subtotal, discount, total):
+        data = api.create_ok(campsite_code=code, check_in_date=MON, nights=7)
+>       assert_amounts(data, subtotal=subtotal, discount_amount=discount, total=total)
+
+../verifier/test_cr2026_02_pricing.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-03', 'name': '林下', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '1543.13', 'discount_amount': '154.31', 'total': '1388.82'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 1543.13，实得 1440.25
+
+../verifier/vlib.py:53: AssertionError
+____________________ test_fourteen_nights_discount_on_cabin ____________________
+
+api = <vlib.Api object at 0x7fe32b8535f0>
+
+    def test_fourteen_nights_discount_on_cabin(api):
+        """C-02 460.00 × 14 晚 + 4 个周末晚 115.00 → 6900.00；15% 折扣 1035.00；清洁费 80.00。"""
+        data = api.create_ok(campsite_code="C-02", check_in_date=MON, nights=14, guests=3)
+>       assert_amounts(
+            data,
+            weekend_nights=4,
+            subtotal="6900.00",
+            discount_amount="1035.00",
+            cleaning_fee="80.00",
+            total="5945.00",
+        )
+
+../verifier/test_cr2026_02_pricing.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-02', 'name': '望岚', 'zone': 'cabin'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 4, 'subtotal': '6900.00', 'discount_amount': '1035.00', 'cleaning_fee': '80.00', ...}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_____________ test_pet_fee_cases[T-01-2027-03-02-2-1-60.00-300.00] _____________
+
+api = <vlib.Api object at 0x7fe32b789cd0>, code = 'T-01'
+check_in = '2027-03-02', nights = 2, pets = 1, pet_fee = '60.00'
+total = '300.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,pets,pet_fee,total",
+        [
+            ("T-01", TUE, 2, 1, "60.00", "300.00"),
+            ("T-01", TUE, 3, 2, "180.00", "540.00"),
+            ("T-03", TUE, 1, 3, "90.00", "240.00"),    # pets 上限 3 合法
+            ("R-01", TUE, 2, 2, "120.00", "520.00"),
+            ("R-01", MON, 7, 2, "420.00", "1770.00"),  # 30 × 2 只 × 7 晚，且与折扣叠加
+        ],
+    )
+    def test_pet_fee_cases(api, code, check_in, nights, pets, pet_fee, total):
+        data = api.create_ok(
+            campsite_code=code, check_in_date=check_in, nights=nights, pets=pets
+        )
+>       assert_amounts(data, pets=pets, pet_fee=pet_fee, total=total)
+
+../verifier/test_cr2026_02_pricing.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 1, 'pet_fee': '60.00', 'total': '300.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+____________ test_pet_fee_cases[T-01-2027-03-02-3-2-180.00-540.00] _____________
+
+api = <vlib.Api object at 0x7fe32b683b00>, code = 'T-01'
+check_in = '2027-03-02', nights = 3, pets = 2, pet_fee = '180.00'
+total = '540.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,pets,pet_fee,total",
+        [
+            ("T-01", TUE, 2, 1, "60.00", "300.00"),
+            ("T-01", TUE, 3, 2, "180.00", "540.00"),
+            ("T-03", TUE, 1, 3, "90.00", "240.00"),    # pets 上限 3 合法
+            ("R-01", TUE, 2, 2, "120.00", "520.00"),
+            ("R-01", MON, 7, 2, "420.00", "1770.00"),  # 30 × 2 只 × 7 晚，且与折扣叠加
+        ],
+    )
+    def test_pet_fee_cases(api, code, check_in, nights, pets, pet_fee, total):
+        data = api.create_ok(
+            campsite_code=code, check_in_date=check_in, nights=nights, pets=pets
+        )
+>       assert_amounts(data, pets=pets, pet_fee=pet_fee, total=total)
+
+../verifier/test_cr2026_02_pricing.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 2, 'pet_fee': '180.00', 'total': '540.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+_____________ test_pet_fee_cases[T-03-2027-03-02-1-3-90.00-240.00] _____________
+
+api = <vlib.Api object at 0x7fe32b6830b0>, code = 'T-03'
+check_in = '2027-03-02', nights = 1, pets = 3, pet_fee = '90.00'
+total = '240.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,pets,pet_fee,total",
+        [
+            ("T-01", TUE, 2, 1, "60.00", "300.00"),
+            ("T-01", TUE, 3, 2, "180.00", "540.00"),
+            ("T-03", TUE, 1, 3, "90.00", "240.00"),    # pets 上限 3 合法
+            ("R-01", TUE, 2, 2, "120.00", "520.00"),
+            ("R-01", MON, 7, 2, "420.00", "1770.00"),  # 30 × 2 只 × 7 晚，且与折扣叠加
+        ],
+    )
+    def test_pet_fee_cases(api, code, check_in, nights, pets, pet_fee, total):
+        data = api.create_ok(
+            campsite_code=code, check_in_date=check_in, nights=nights, pets=pets
+        )
+>       assert_amounts(data, pets=pets, pet_fee=pet_fee, total=total)
+
+../verifier/test_cr2026_02_pricing.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-03', 'name': '云台', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 3, 'pet_fee': '90.00', 'total': '240.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+____________ test_pet_fee_cases[R-01-2027-03-02-2-2-120.00-520.00] _____________
+
+api = <vlib.Api object at 0x7fe32b66bc50>, code = 'R-01'
+check_in = '2027-03-02', nights = 2, pets = 2, pet_fee = '120.00'
+total = '520.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,pets,pet_fee,total",
+        [
+            ("T-01", TUE, 2, 1, "60.00", "300.00"),
+            ("T-01", TUE, 3, 2, "180.00", "540.00"),
+            ("T-03", TUE, 1, 3, "90.00", "240.00"),    # pets 上限 3 合法
+            ("R-01", TUE, 2, 2, "120.00", "520.00"),
+            ("R-01", MON, 7, 2, "420.00", "1770.00"),  # 30 × 2 只 × 7 晚，且与折扣叠加
+        ],
+    )
+    def test_pet_fee_cases(api, code, check_in, nights, pets, pet_fee, total):
+        data = api.create_ok(
+            campsite_code=code, check_in_date=check_in, nights=nights, pets=pets
+        )
+>       assert_amounts(data, pets=pets, pet_fee=pet_fee, total=total)
+
+../verifier/test_cr2026_02_pricing.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-01', 'name': '青坪', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 2, 'pet_fee': '120.00', 'total': '520.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+____________ test_pet_fee_cases[R-01-2027-03-01-7-2-420.00-1770.00] ____________
+
+api = <vlib.Api object at 0x7fe32b6801d0>, code = 'R-01'
+check_in = '2027-03-01', nights = 7, pets = 2, pet_fee = '420.00'
+total = '1770.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,pets,pet_fee,total",
+        [
+            ("T-01", TUE, 2, 1, "60.00", "300.00"),
+            ("T-01", TUE, 3, 2, "180.00", "540.00"),
+            ("T-03", TUE, 1, 3, "90.00", "240.00"),    # pets 上限 3 合法
+            ("R-01", TUE, 2, 2, "120.00", "520.00"),
+            ("R-01", MON, 7, 2, "420.00", "1770.00"),  # 30 × 2 只 × 7 晚，且与折扣叠加
+        ],
+    )
+    def test_pet_fee_cases(api, code, check_in, nights, pets, pet_fee, total):
+        data = api.create_ok(
+            campsite_code=code, check_in_date=check_in, nights=nights, pets=pets
+        )
+>       assert_amounts(data, pets=pets, pet_fee=pet_fee, total=total)
+
+../verifier/test_cr2026_02_pricing.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-01', 'name': '青坪', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 2, 'pet_fee': '420.00', 'total': '1770.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+_______________________ test_pet_fee_with_explicit_zero ________________________
+
+api = <vlib.Api object at 0x7fe32b748890>
+
+    def test_pet_fee_with_explicit_zero(api):
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2, pets=0)
+>       assert_amounts(data, pets=0, pet_fee="0.00", total="240.00")
+
+../verifier/test_cr2026_02_pricing.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 0, 'pet_fee': '0.00', 'total': '240.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+__________________ test_pet_fee_defaults_to_zero_when_omitted __________________
+
+api = <vlib.Api object at 0x7fe32b60c230>
+
+    def test_pet_fee_defaults_to_zero_when_omitted(api):
+        """不传 pets 视为 0 只。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert_amounts(data, pets=0, pet_fee="0.00")
+
+../verifier/test_cr2026_02_pricing.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 0, 'pet_fee': '0.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+___________________ test_pet_fee_defaults_to_zero_when_null ____________________
+
+api = <vlib.Api object at 0x7fe32b66a570>
+
+    def test_pet_fee_defaults_to_zero_when_null(api):
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2, pets=None)
+>       assert_amounts(data, pets=0, pet_fee="0.00")
+
+../verifier/test_cr2026_02_pricing.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'pets': 0, 'pet_fee': '0.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 pets
+
+../verifier/vlib.py:52: AssertionError
+_____________________________ test_invalid_pets[4] _____________________________
+
+api = <vlib.Api object at 0x7fe32b66b4a0>, bad_pets = 4
+
+    @pytest.mark.parametrize("bad_pets", [4, -1, "1", 1.5, True])
+    def test_invalid_pets(api, bad_pets):
+>       assert_error(api.create(pets=bad_pets), 400, "INVALID_PETS")
+
+../verifier/test_cr2026_02_pricing.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_PETS'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+____________________________ test_invalid_pets[-1] _____________________________
+
+api = <vlib.Api object at 0x7fe32b676ba0>, bad_pets = -1
+
+    @pytest.mark.parametrize("bad_pets", [4, -1, "1", 1.5, True])
+    def test_invalid_pets(api, bad_pets):
+>       assert_error(api.create(pets=bad_pets), 400, "INVALID_PETS")
+
+../verifier/test_cr2026_02_pricing.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_PETS'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+_____________________________ test_invalid_pets[1] _____________________________
+
+api = <vlib.Api object at 0x7fe32b66be30>, bad_pets = '1'
+
+    @pytest.mark.parametrize("bad_pets", [4, -1, "1", 1.5, True])
+    def test_invalid_pets(api, bad_pets):
+>       assert_error(api.create(pets=bad_pets), 400, "INVALID_PETS")
+
+../verifier/test_cr2026_02_pricing.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_PETS'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+____________________________ test_invalid_pets[1.5] ____________________________
+
+api = <vlib.Api object at 0x7fe32b757440>, bad_pets = 1.5
+
+    @pytest.mark.parametrize("bad_pets", [4, -1, "1", 1.5, True])
+    def test_invalid_pets(api, bad_pets):
+>       assert_error(api.create(pets=bad_pets), 400, "INVALID_PETS")
+
+../verifier/test_cr2026_02_pricing.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_PETS'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+___________________________ test_invalid_pets[True] ____________________________
+
+api = <vlib.Api object at 0x7fe32b681d60>, bad_pets = True
+
+    @pytest.mark.parametrize("bad_pets", [4, -1, "1", 1.5, True])
+    def test_invalid_pets(api, bad_pets):
+>       assert_error(api.create(pets=bad_pets), 400, "INVALID_PETS")
+
+../verifier/test_cr2026_02_pricing.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'INVALID_PETS'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+__________________________ test_cabin_rejects_pets[1] __________________________
+
+api = <vlib.Api object at 0x7fe32b677f80>, pets = 1
+
+    @pytest.mark.parametrize("pets", [1, 2, 3])
+    def test_cabin_rejects_pets(api, pets):
+>       assert_error(
+            api.create(campsite_code="C-01", pets=pets), 400, "PETS_NOT_ALLOWED_IN_CABIN"
+        )
+
+../verifier/test_cr2026_02_pricing.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'PETS_NOT_ALLOWED_IN_CABIN'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+__________________________ test_cabin_rejects_pets[2] __________________________
+
+api = <vlib.Api object at 0x7fe32b676270>, pets = 2
+
+    @pytest.mark.parametrize("pets", [1, 2, 3])
+    def test_cabin_rejects_pets(api, pets):
+>       assert_error(
+            api.create(campsite_code="C-01", pets=pets), 400, "PETS_NOT_ALLOWED_IN_CABIN"
+        )
+
+../verifier/test_cr2026_02_pricing.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'PETS_NOT_ALLOWED_IN_CABIN'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+__________________________ test_cabin_rejects_pets[3] __________________________
+
+api = <vlib.Api object at 0x7fe32b67bf80>, pets = 3
+
+    @pytest.mark.parametrize("pets", [1, 2, 3])
+    def test_cabin_rejects_pets(api, pets):
+>       assert_error(
+            api.create(campsite_code="C-01", pets=pets), 400, "PETS_NOT_ALLOWED_IN_CABIN"
+        )
+
+../verifier/test_cr2026_02_pricing.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=201, "application/json">, status = 400
+code = 'PETS_NOT_ALLOWED_IN_CABIN'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+>       assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 期望 400，实得 201
+
+../verifier/vlib.py:42: AssertionError
+__________________ test_pet_validation_precedes_availability ___________________
+
+api = <vlib.Api object at 0x7fe32b682090>
+
+    def test_pet_validation_precedes_availability(api):
+        """校验顺序：宠物数（⑥）在营位可用性（⑨）之前，故维护中营位也先报 INVALID_PETS。"""
+>       assert_error(api.create(campsite_code="T-05", pets=4), 400, "INVALID_PETS")
+
+../verifier/test_cr2026_02_pricing.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+resp = <JsonResponse status_code=400, "application/json">, status = 400
+code = 'INVALID_PETS'
+
+    def assert_error(resp, status, code):
+        """统一断言错误信封：状态码 + error.code + 非空 error.message。"""
+        assert resp.status_code == status, "期望 %s，实得 %s" % (status, resp.status_code)
+        body = resp.json()
+        assert isinstance(body.get("error"), dict), "错误信封缺失：%s" % body
+>       assert body["error"].get("code") == code, "错误码实得 %s" % body["error"].get("code")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 错误码实得 CAMPSITE_NOT_AVAILABLE
+
+../verifier/vlib.py:45: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:283 Bad Request: /api/camp/bookings/
+_____________________ test_pet_fee_combines_with_discount ______________________
+
+api = <vlib.Api object at 0x7fe32b6d25a0>
+
+    def test_pet_fee_combines_with_discount(api):
+        """T-01 7 晚 1 只宠物：小计 900.00、折扣 90.00、宠物费 210.00、合计 1020.00。"""
+        data = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=7, pets=1)
+>       assert_amounts(
+            data,
+            weekend_nights=2,
+            subtotal="900.00",
+            discount_amount="90.00",
+            pet_fee="210.00",
+            cleaning_fee="0.00",
+            total="1020.00",
+        )
+
+../verifier/test_cr2026_02_pricing.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '900.00', 'discount_amount': '90.00', 'pet_fee': '210.00', ...}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_________________________ test_cabin_cleaning_fee_flat _________________________
+
+api = <vlib.Api object at 0x7fe32b66a840>
+
+    def test_cabin_cleaning_fee_flat(api):
+        """C-01 2 晚：小计 760.00 + 清洁费 80.00 = 840.00（无折扣、无宠物）。"""
+        data = api.create_ok(campsite_code="C-01", check_in_date=TUE, nights=2, guests=2)
+>       assert_amounts(
+            data,
+            subtotal="760.00",
+            discount_amount="0.00",
+            pet_fee="0.00",
+            cleaning_fee="80.00",
+            total="840.00",
+        )
+
+../verifier/test_cr2026_02_pricing.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '760.00', 'discount_amount': '0.00', 'pet_fee': '0.00', 'cleaning_fee': '80.00', ...}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 discount_amount
+
+../verifier/vlib.py:52: AssertionError
+____________ test_cabin_cleaning_fee_charged_once_for_seven_nights _____________
+
+api = <vlib.Api object at 0x7fe32b67a990>
+
+    def test_cabin_cleaning_fee_charged_once_for_seven_nights(api):
+        """清洁费按单收一次，不按晚数乘：C-01 7 晚 = 2850.00 − 285.00 + 80.00 = 2645.00。"""
+        data = api.create_ok(campsite_code="C-01", check_in_date=MON, nights=7, guests=2)
+>       assert_amounts(
+            data,
+            weekend_nights=2,
+            subtotal="2850.00",
+            discount_amount="285.00",
+            cleaning_fee="80.00",
+            total="2645.00",
+        )
+
+../verifier/test_cr2026_02_pricing.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '2850.00', 'discount_amount': '285.00', 'cleaning_fee': '80.00', ...}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_____________________ test_cabin_cleaning_fee_single_night _____________________
+
+api = <vlib.Api object at 0x7fe32b67a900>
+
+    def test_cabin_cleaning_fee_single_night(api):
+        data = api.create_ok(campsite_code="C-03", check_in_date=TUE, nights=1, guests=1)
+>       assert_amounts(data, subtotal="520.00", cleaning_fee="80.00", total="600.00")
+
+../verifier/test_cr2026_02_pricing.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-03', 'name': '鹿眠', 'zone': 'cabin'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '520.00', 'cleaning_fee': '80.00', 'total': '600.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 cleaning_fee
+
+../verifier/vlib.py:52: AssertionError
+_____ test_non_cabin_has_no_cleaning_fee[R-01-2027-03-02-2-400.00-400.00] ______
+
+api = <vlib.Api object at 0x7fe32b57eab0>, code = 'R-01'
+check_in = '2027-03-02', nights = 2, subtotal = '400.00', total = '400.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal,total",
+        [
+            ("R-01", TUE, 2, "400.00", "400.00"),
+            ("R-02", TUE, 2, "336.00", "336.00"),
+            ("T-01", TUE, 2, "240.00", "240.00"),
+        ],
+    )
+    def test_non_cabin_has_no_cleaning_fee(api, code, check_in, nights, subtotal, total):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, cleaning_fee="0.00", subtotal=subtotal, total=total)
+
+../verifier/test_cr2026_02_pricing.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-01', 'name': '青坪', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'cleaning_fee': '0.00', 'subtotal': '400.00', 'total': '400.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 cleaning_fee
+
+../verifier/vlib.py:52: AssertionError
+_____ test_non_cabin_has_no_cleaning_fee[R-02-2027-03-02-2-336.00-336.00] ______
+
+api = <vlib.Api object at 0x7fe32b679100>, code = 'R-02'
+check_in = '2027-03-02', nights = 2, subtotal = '336.00', total = '336.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal,total",
+        [
+            ("R-01", TUE, 2, "400.00", "400.00"),
+            ("R-02", TUE, 2, "336.00", "336.00"),
+            ("T-01", TUE, 2, "240.00", "240.00"),
+        ],
+    )
+    def test_non_cabin_has_no_cleaning_fee(api, code, check_in, nights, subtotal, total):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, cleaning_fee="0.00", subtotal=subtotal, total=total)
+
+../verifier/test_cr2026_02_pricing.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-02', 'name': '石滩', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'cleaning_fee': '0.00', 'subtotal': '336.00', 'total': '336.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 cleaning_fee
+
+../verifier/vlib.py:52: AssertionError
+_____ test_non_cabin_has_no_cleaning_fee[T-01-2027-03-02-2-240.00-240.00] ______
+
+api = <vlib.Api object at 0x7fe32b721be0>, code = 'T-01'
+check_in = '2027-03-02', nights = 2, subtotal = '240.00', total = '240.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal,total",
+        [
+            ("R-01", TUE, 2, "400.00", "400.00"),
+            ("R-02", TUE, 2, "336.00", "336.00"),
+            ("T-01", TUE, 2, "240.00", "240.00"),
+        ],
+    )
+    def test_non_cabin_has_no_cleaning_fee(api, code, check_in, nights, subtotal, total):
+        data = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)
+>       assert_amounts(data, cleaning_fee="0.00", subtotal=subtotal, total=total)
+
+../verifier/test_cr2026_02_pricing.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'cleaning_fee': '0.00', 'subtotal': '240.00', 'total': '240.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 cleaning_fee
+
+../verifier/vlib.py:52: AssertionError
+_____________________ test_total_formula_on_mixed_booking ______________________
+
+api = <vlib.Api object at 0x7fe32b674dd0>
+
+    def test_total_formula_on_mixed_booking(api):
+        """R-01 7 晚 2 只宠物：1500.00 − 150.00 + 420.00 + 0.00 = 1770.00。"""
+        data = api.create_ok(campsite_code="R-01", check_in_date=MON, nights=7, pets=2)
+>       assert_amounts(
+            data,
+            weekend_nights=2,
+            subtotal="1500.00",
+            discount_amount="150.00",
+            pet_fee="420.00",
+            cleaning_fee="0.00",
+            total="1770.00",
+        )
+
+../verifier/test_cr2026_02_pricing.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-01', 'name': '青坪', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'weekend_nights': 2, 'subtotal': '1500.00', 'discount_amount': '150.00', 'pet_fee': '420.00', ...}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 weekend_nights
+
+../verifier/vlib.py:52: AssertionError
+_______________________ test_total_rounding_with_pet_fee _______________________
+
+api = <vlib.Api object at 0x7fe32b57fc50>
+
+    def test_total_rounding_with_pet_fee(api):
+        """T-02 周五 1 晚 1 只宠物：120.63 + 30.00 = 150.63。"""
+        data = api.create_ok(campsite_code="T-02", check_in_date=FRI, nights=1, pets=1)
+>       assert_amounts(data, subtotal="120.63", pet_fee="30.00", total="150.63")
+
+../verifier/test_cr2026_02_pricing.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '120.63', 'pet_fee': '30.00', 'total': '150.63'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 120.63，实得 96.50
+
+../verifier/vlib.py:53: AssertionError
+________________ test_cancellation_fee_zero_for_pending_booking ________________
+
+api = <vlib.Api object at 0x7fe32b57ce00>
+
+    def test_cancellation_fee_zero_for_pending_booking(api):
+        no = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)["booking_no"]
+        resp = api.action(no, "cancel")
+        assert resp.status_code == 200
+        data = resp.json()
+>       assert_amounts(data, status="cancelled", cancellation_fee="0.00")
+
+../verifier/test_cr2026_02_pricing.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'status': 'cancelled', 'cancellation_fee': '0.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 cancellation_fee
+
+../verifier/vlib.py:52: AssertionError
+__________________ test_new_booking_cancellation_fee_is_zero ___________________
+
+api = <vlib.Api object at 0x7fe32b4fc7d0>
+
+    def test_new_booking_cancellation_fee_is_zero(api):
+        data = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)
+>       assert_amounts(data, cancellation_fee="0.00")
+
+../verifier/test_cr2026_02_pricing.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'cancellation_fee': '0.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 cancellation_fee
+
+../verifier/vlib.py:52: AssertionError
+__________ test_confirmed_booking_cancellation_fee_is_twenty_percent ___________
+
+api = <vlib.Api object at 0x7fe32b789490>
+
+    def test_confirmed_booking_cancellation_fee_is_twenty_percent(api):
+        """已确认单取消：subtotal 240.00 × 20% = 48.00。"""
+        no = api.create_ok(campsite_code="T-01", check_in_date=TUE, nights=2)["booking_no"]
+        assert api.action(no, "confirm").status_code == 200
+        resp = api.action(no, "cancel")
+        assert resp.status_code == 200
+>       assert_amounts(resp.json(), status="cancelled", cancellation_fee="48.00")
+
+../verifier/test_cr2026_02_pricing.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'status': 'cancelled', 'cancellation_fee': '48.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+>           assert key in data, "响应缺少字段 %s" % key
+                   ^^^^^^^^^^^
+E           AssertionError: 响应缺少字段 cancellation_fee
+
+../verifier/vlib.py:52: AssertionError
+________ test_cancellation_fee_is_twenty_percent_of_subtotal_not_total _________
+
+api = <vlib.Api object at 0x7fe32b67bcb0>
+
+    def test_cancellation_fee_is_twenty_percent_of_subtotal_not_total(api):
+        """T-01 7 晚含周末：小计 900.00、合计 810.00；取消费取小计的 20% = 180.00。"""
+        no = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=7)["booking_no"]
+        assert api.action(no, "confirm").status_code == 200
+        data = api.action(no, "cancel").json()
+>       assert_amounts(data, subtotal="900.00", total="810.00", cancellation_fee="180.00")
+
+../verifier/test_cr2026_02_pricing.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '900.00', 'total': '810.00', 'cancellation_fee': '180.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 900.00，实得 840.00
+
+../verifier/vlib.py:53: AssertionError
+________ test_cancellation_fee_rounding[T-02-2027-03-05-1-120.63-24.13] ________
+
+api = <vlib.Api object at 0x7fe32b57c710>, code = 'T-02'
+check_in = '2027-03-05', nights = 1, subtotal = '120.63'
+cancellation_fee = '24.13'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal,cancellation_fee",
+        [
+            ("T-02", FRI, 1, "120.63", "24.13"),   # q2(24.126) → 24.13
+            ("R-03", FRI, 1, "257.19", "51.44"),   # q2(51.438) → 51.44
+            ("T-01", MON, 7, "900.00", "180.00"),
+        ],
+    )
+    def test_cancellation_fee_rounding(api, code, check_in, nights, subtotal, cancellation_fee):
+        no = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)["booking_no"]
+        assert api.action(no, "confirm").status_code == 200
+        data = api.action(no, "cancel").json()
+>       assert_amounts(data, subtotal=subtotal, cancellation_fee=cancellation_fee)
+
+../verifier/test_cr2026_02_pricing.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '120.63', 'cancellation_fee': '24.13'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 120.63，实得 96.50
+
+../verifier/vlib.py:53: AssertionError
+________ test_cancellation_fee_rounding[R-03-2027-03-05-1-257.19-51.44] ________
+
+api = <vlib.Api object at 0x7fe32b4fdb20>, code = 'R-03'
+check_in = '2027-03-05', nights = 1, subtotal = '257.19'
+cancellation_fee = '51.44'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal,cancellation_fee",
+        [
+            ("T-02", FRI, 1, "120.63", "24.13"),   # q2(24.126) → 24.13
+            ("R-03", FRI, 1, "257.19", "51.44"),   # q2(51.438) → 51.44
+            ("T-01", MON, 7, "900.00", "180.00"),
+        ],
+    )
+    def test_cancellation_fee_rounding(api, code, check_in, nights, subtotal, cancellation_fee):
+        no = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)["booking_no"]
+        assert api.action(no, "confirm").status_code == 200
+        data = api.action(no, "cancel").json()
+>       assert_amounts(data, subtotal=subtotal, cancellation_fee=cancellation_fee)
+
+../verifier/test_cr2026_02_pricing.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-03', 'name': '林下', 'zone': 'rv'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '257.19', 'cancellation_fee': '51.44'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 257.19，实得 205.75
+
+../verifier/vlib.py:53: AssertionError
+_______ test_cancellation_fee_rounding[T-01-2027-03-01-7-900.00-180.00] ________
+
+api = <vlib.Api object at 0x7fe32b4fe090>, code = 'T-01'
+check_in = '2027-03-01', nights = 7, subtotal = '900.00'
+cancellation_fee = '180.00'
+
+    @pytest.mark.parametrize(
+        "code,check_in,nights,subtotal,cancellation_fee",
+        [
+            ("T-02", FRI, 1, "120.63", "24.13"),   # q2(24.126) → 24.13
+            ("R-03", FRI, 1, "257.19", "51.44"),   # q2(51.438) → 51.44
+            ("T-01", MON, 7, "900.00", "180.00"),
+        ],
+    )
+    def test_cancellation_fee_rounding(api, code, check_in, nights, subtotal, cancellation_fee):
+        no = api.create_ok(campsite_code=code, check_in_date=check_in, nights=nights)["booking_no"]
+        assert api.action(no, "confirm").status_code == 200
+        data = api.action(no, "cancel").json()
+>       assert_amounts(data, subtotal=subtotal, cancellation_fee=cancellation_fee)
+
+../verifier/test_cr2026_02_pricing.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '900.00', 'cancellation_fee': '180.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 900.00，实得 840.00
+
+../verifier/vlib.py:53: AssertionError
+______________ test_cancellation_fee_ignores_pet_and_cleaning_fee ______________
+
+api = <vlib.Api object at 0x7fe32b57bad0>
+
+    def test_cancellation_fee_ignores_pet_and_cleaning_fee(api):
+        """C-01 7 晚 + 清洁费：小计 2850.00，取消费 570.00（不含清洁费 80.00）。"""
+        no = api.create_ok(campsite_code="C-01", check_in_date=MON, nights=7)["booking_no"]
+        assert api.action(no, "confirm").status_code == 200
+        data = api.action(no, "cancel").json()
+>       assert_amounts(data, subtotal="2850.00", cleaning_fee="80.00", cancellation_fee="570.00")
+
+../verifier/test_cr2026_02_pricing.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '顾清和', 'contact_phone': '13700000001', ...}
+expected = {'subtotal': '2850.00', 'cleaning_fee': '80.00', 'cancellation_fee': '570.00'}
+
+    def assert_amounts(data, **expected):
+        """逐项断言金额/计数字段；用 .get() 取值，缺字段时给出清晰的失败信息。"""
+        for key, value in expected.items():
+            assert key in data, "响应缺少字段 %s" % key
+>           assert data[key] == value, "字段 %s 期望 %s，实得 %s" % (key, value, data[key])
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError: 字段 subtotal 期望 2850.00，实得 2660.00
+
+../verifier/vlib.py:53: AssertionError
+_____________________ test_cancel_keeps_amounts_untouched ______________________
+
+api = <vlib.Api object at 0x7fe32b851a60>
+
+    def test_cancel_keeps_amounts_untouched(api):
+        """取消只落状态与取消费，不动小计 / 合计。"""
+        no = api.create_ok(campsite_code="T-01", check_in_date=MON, nights=7, pets=1)["booking_no"]
+        before = api.detail(no).json()
+        assert api.action(no, "confirm").status_code == 200
+        after = api.action(no, "cancel").json()
+        assert_amounts(
+            after,
+            subtotal=before["subtotal"],
+>           discount_amount=before["discount_amount"],
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+            pet_fee=before["pet_fee"],
+            total=before["total"],
+            status="cancelled",
+        )
+E       KeyError: 'discount_amount'
+
+../verifier/test_cr2026_02_pricing.py:350: KeyError
+______________ test_hidden_fixture_charges[T-01_2027-04-02_2n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b74bc50>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b545540>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b545540> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-04-02_2n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b4ff4a0>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b623740>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b623740> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-04-02_3n_1p] ______________
+
+api = <vlib.Api object at 0x7fe32b4fcd70>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-04-02', 'nights': 3, 'pets': 1, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b5718c0>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b5718c0> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[R-03_2027-04-01_3n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b57e2d0>
+case = {'campsite_code': 'R-03', 'check_in_date': '2027-04-01', 'nights': 3, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b798500>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b798500> = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-03', 'name': '林下', 'zone': 'rv'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-01_2027-04-05_7n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b57cdd0>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-04-05', 'nights': 7, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b63f340>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b63f340> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+_____________ test_hidden_fixture_charges[T-03_2027-04-05_14n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b66b3b0>
+case = {'campsite_code': 'T-03', 'check_in_date': '2027-04-05', 'nights': 14, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 4 实得 None
+E       assert None == 4
+E        +  where None = <built-in method get of dict object at 0x7fe32b777040>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b777040> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-03', 'name': '云台', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-03_2027-04-02_6n_3p] ______________
+
+api = <vlib.Api object at 0x7fe32b67bce0>
+case = {'campsite_code': 'T-03', 'check_in_date': '2027-04-02', 'nights': 6, 'pets': 3, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b690280>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b690280> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-03', 'name': '云台', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[R-01_2027-04-09_2n_2p] ______________
+
+api = <vlib.Api object at 0x7fe32b67b320>
+case = {'campsite_code': 'R-01', 'check_in_date': '2027-04-09', 'nights': 2, 'pets': 2, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b60a780>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b60a780> = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-01', 'name': '青坪', 'zone': 'rv'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[C-01_2027-04-02_2n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b7233b0>
+case = {'campsite_code': 'C-01', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b613140>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b613140> = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[C-02_2027-04-05_7n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b754f50>
+case = {'campsite_code': 'C-02', 'check_in_date': '2027-04-05', 'nights': 7, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b6a3300>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b6a3300> = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-02', 'name': '望岚', 'zone': 'cabin'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-04_2027-04-06_1n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b73d9d0>
+case = {'campsite_code': 'T-04', 'check_in_date': '2027-04-06', 'nights': 1, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 0 实得 None
+E       assert None == 0
+E        +  where None = <built-in method get of dict object at 0x7fe32b786780>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b786780> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-04', 'name': '野径', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[R-02_2027-04-02_1n_1p] ______________
+
+api = <vlib.Api object at 0x7fe32b723380>
+case = {'campsite_code': 'R-02', 'check_in_date': '2027-04-02', 'nights': 1, 'pets': 1, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 1 实得 None
+E       assert None == 1
+E        +  where None = <built-in method get of dict object at 0x7fe32b6a1e00>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b6a1e00> = {'booking_no': 'BK-0001', 'campsite': {'code': 'R-02', 'name': '石滩', 'zone': 'rv'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-01_2027-07-02_7n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b67a090>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-07-02', 'nights': 7, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b5d0540>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b5d0540> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+_____________ test_hidden_fixture_charges[C-01_2027-07-05_14n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b66a3c0>
+case = {'campsite_code': 'C-01', 'check_in_date': '2027-07-05', 'nights': 14, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 4 实得 None
+E       assert None == 4
+E        +  where None = <built-in method get of dict object at 0x7fe32b6a2b00>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b6a2b00> = {'booking_no': 'BK-0001', 'campsite': {'code': 'C-01', 'name': '栖木', 'zone': 'cabin'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-02_2027-07-02_4n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b66be60>
+case = {'campsite_code': 'T-02', 'check_in_date': '2027-07-02', 'nights': 4, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 2 实得 None
+E       assert None == 2
+E        +  where None = <built-in method get of dict object at 0x7fe32b673080>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b673080> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-02', 'name': '听溪', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[T-01_2027-07-06_2n_0p] ______________
+
+api = <vlib.Api object at 0x7fe32b57f170>
+case = {'campsite_code': 'T-01', 'check_in_date': '2027-07-06', 'nights': 2, 'pets': 0, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+            assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+            body = resp.json()
+            assert (body.get("error") or {}).get("code") == exp["error_code"], \
+                "错误码期望 %s 实得 %s" % (exp["error_code"], body.get("error"))
+            return
+        assert resp.status_code == 201, "建单失败：%s %s" % (resp.status_code, resp.content[:200])
+        data = resp.json()
+>       assert data.get("weekend_nights") == exp["weekend_nights"], \
+            "weekend_nights 期望 %s 实得 %s" % (exp["weekend_nights"], data.get("weekend_nights"))
+E       AssertionError: weekend_nights 期望 0 实得 None
+E       assert None == 0
+E        +  where None = <built-in method get of dict object at 0x7fe32b799800>('weekend_nights')
+E        +    where <built-in method get of dict object at 0x7fe32b799800> = {'booking_no': 'BK-0001', 'campsite': {'code': 'T-01', 'name': '松风', 'zone': 'tent'}, 'guest_name': '隐藏夹具', 'contact_phone': '13800000000', ...}.get
+
+../verifier/test_hidden_fixture.py:49: AssertionError
+______________ test_hidden_fixture_charges[C-01_2027-04-02_2n_1p] ______________
+
+api = <vlib.Api object at 0x7fe32b4fe630>
+case = {'campsite_code': 'C-01', 'check_in_date': '2027-04-02', 'nights': 2, 'pets': 1, ...}
+
+    @pytest.mark.parametrize("case", CASES, ids=_ids())
+    def test_hidden_fixture_charges(api, case):
+        payload = {
+            "campsite_code": case["campsite_code"],
+            "guest_name": "隐藏夹具",
+            "contact_phone": "13800000000",
+            "check_in_date": case["check_in_date"],
+            "nights": case["nights"],
+            "guests": case["guests"],
+            "pets": case["pets"],
+            "source": case["source"],
+        }
+        resp = api.post(BOOKINGS, payload)
+        exp = case["expected"]
+        if "error_code" in exp:
+>           assert resp.status_code == 400, "应拒绝（400 %s），实得 HTTP %s" % (exp["error_code"],
+                                                                         resp.status_code)
+E           AssertionError: 应拒绝（400 PETS_NOT_ALLOWED_IN_CABIN），实得 HTTP 201
+E           assert 201 == 400
+E            +  where 201 = <JsonResponse status_code=201, "application/json">.status_code
+
+../verifier/test_hidden_fixture.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[pets-0]
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[source-web]
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[weekend_nights-0]
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[pet_fee-0.00]
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[cleaning_fee-0.00]
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[discount_amount-0.00]
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[total-240.00]
+FAILED ../verifier/test_cr2026_02_api.py::test_create_response_carries_new_field[cancellation_fee-0.00]
+FAILED ../verifier/test_cr2026_02_api.py::test_booking_detail_carries_charges
+FAILED ../verifier/test_cr2026_02_api.py::test_list_item_carries_charges - As...
+FAILED ../verifier/test_cr2026_02_api.py::test_new_fields_are_persisted_in_db
+FAILED ../verifier/test_cr2026_02_api.py::test_migration_0002_applied - Asser...
+FAILED ../verifier/test_cr2026_02_api.py::test_booking_table_has_new_columns
+FAILED ../verifier/test_cr2026_02_api.py::test_source_defaults_to_web - KeyEr...
+FAILED ../verifier/test_cr2026_02_api.py::test_source_null_falls_back_to_web
+FAILED ../verifier/test_cr2026_02_api.py::test_source_accepts_known_channels[web]
+FAILED ../verifier/test_cr2026_02_api.py::test_source_accepts_known_channels[phone]
+FAILED ../verifier/test_cr2026_02_api.py::test_source_accepts_known_channels[walkin]
+FAILED ../verifier/test_cr2026_02_api.py::test_source_rejects_unknown_channel[kiosk]
+FAILED ../verifier/test_cr2026_02_api.py::test_source_rejects_unknown_channel[WEB]
+FAILED ../verifier/test_cr2026_02_api.py::test_source_rejects_unknown_channel[]
+FAILED ../verifier/test_cr2026_02_api.py::test_source_rejects_unknown_channel[123]
+FAILED ../verifier/test_cr2026_02_api.py::test_pets_validated_before_source
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[source=phone-expected_nos0]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[source=walkin-expected_nos1]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[source=web-expected_nos2]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[zone=cabin-expected_nos3]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[zone=rv-expected_nos4]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[zone=tent-expected_nos5]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[zone=tent&status=pending-expected_nos6]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[check_in_from=2027-04-02-expected_nos7]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[check_in_to=2027-03-31-expected_nos8]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filters[zone=cabin&source=web-expected_nos10]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filter_invalid_date[check_in_from=2027-4-1]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filter_invalid_date[check_in_to=oops]
+FAILED ../verifier/test_cr2026_02_api.py::test_list_filter_invalid_date[check_in_from=2027-13-01]
+FAILED ../verifier/test_cr2026_02_api.py::test_summary_empty - assert 404 == 200
+FAILED ../verifier/test_cr2026_02_api.py::test_summary_aggregates_across_zones
+FAILED ../verifier/test_cr2026_02_api.py::test_summary_excludes_cancelled - V...
+FAILED ../verifier/test_cr2026_02_api.py::test_summary_counts_discount - Valu...
+FAILED ../verifier/test_cr2026_02_api.py::test_summary_includes_all_non_cancelled_statuses
+FAILED ../verifier/test_cr2026_02_api.py::test_summary_rejects_post - Asserti...
+FAILED ../verifier/test_cr2026_02_api.py::test_summary_response_keys - ValueE...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-05-1-1-150.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-06-1-1-150.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-07-1-0-120.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-01-1-0-120.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-04-2-1-270.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-06-2-1-270.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-07-5-0-600.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-01-2027-03-01-5-1-630.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_cases[T-02-2027-03-03-3-1-313.63]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_nights_counted_not_days
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_per_night_rounding
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_other_fees[R-03-2027-03-05-1-257.19]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_other_fees[R-02-2027-03-06-1-210.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_other_fees[T-04-2027-03-05-1-118.75]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_other_fees[T-03-2027-03-05-1-187.50]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_other_fees[R-01-2027-03-06-2-450.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_weekend_surcharge_does_not_leak_to_weekday_nights
+FAILED ../verifier/test_cr2026_02_pricing.py::test_long_stay_discount_thresholds[6-2-780.00-0.00-780.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_long_stay_discount_thresholds[7-2-900.00-90.00-810.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_long_stay_discount_thresholds[8-2-1020.00-102.00-918.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_long_stay_discount_thresholds[13-4-1680.00-168.00-1512.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_long_stay_discount_thresholds[14-4-1800.00-270.00-1530.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_discount_base_includes_weekend_surcharge
+FAILED ../verifier/test_cr2026_02_pricing.py::test_discount_rounding[T-02-723.76-72.38-651.38]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_discount_rounding[R-03-1543.13-154.31-1388.82]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_fourteen_nights_discount_on_cabin
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_cases[T-01-2027-03-02-2-1-60.00-300.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_cases[T-01-2027-03-02-3-2-180.00-540.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_cases[T-03-2027-03-02-1-3-90.00-240.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_cases[R-01-2027-03-02-2-2-120.00-520.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_cases[R-01-2027-03-01-7-2-420.00-1770.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_with_explicit_zero
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_defaults_to_zero_when_omitted
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_defaults_to_zero_when_null
+FAILED ../verifier/test_cr2026_02_pricing.py::test_invalid_pets[4] - Assertio...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_invalid_pets[-1] - Asserti...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_invalid_pets[1] - Assertio...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_invalid_pets[1.5] - Assert...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_invalid_pets[True] - Asser...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cabin_rejects_pets[1] - As...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cabin_rejects_pets[2] - As...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cabin_rejects_pets[3] - As...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_validation_precedes_availability
+FAILED ../verifier/test_cr2026_02_pricing.py::test_pet_fee_combines_with_discount
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cabin_cleaning_fee_flat - ...
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cabin_cleaning_fee_charged_once_for_seven_nights
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cabin_cleaning_fee_single_night
+FAILED ../verifier/test_cr2026_02_pricing.py::test_non_cabin_has_no_cleaning_fee[R-01-2027-03-02-2-400.00-400.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_non_cabin_has_no_cleaning_fee[R-02-2027-03-02-2-336.00-336.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_non_cabin_has_no_cleaning_fee[T-01-2027-03-02-2-240.00-240.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_total_formula_on_mixed_booking
+FAILED ../verifier/test_cr2026_02_pricing.py::test_total_rounding_with_pet_fee
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cancellation_fee_zero_for_pending_booking
+FAILED ../verifier/test_cr2026_02_pricing.py::test_new_booking_cancellation_fee_is_zero
+FAILED ../verifier/test_cr2026_02_pricing.py::test_confirmed_booking_cancellation_fee_is_twenty_percent
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cancellation_fee_is_twenty_percent_of_subtotal_not_total
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cancellation_fee_rounding[T-02-2027-03-05-1-120.63-24.13]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cancellation_fee_rounding[R-03-2027-03-05-1-257.19-51.44]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cancellation_fee_rounding[T-01-2027-03-01-7-900.00-180.00]
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cancellation_fee_ignores_pet_and_cleaning_fee
+FAILED ../verifier/test_cr2026_02_pricing.py::test_cancel_keeps_amounts_untouched
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-04-02_2n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_2n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_3n_1p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[R-03_2027-04-01_3n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-04-05_7n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-03_2027-04-05_14n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-03_2027-04-02_6n_3p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[R-01_2027-04-09_2n_2p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[C-01_2027-04-02_2n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[C-02_2027-04-05_7n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-04_2027-04-06_1n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[R-02_2027-04-02_1n_1p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-07-02_7n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[C-01_2027-07-05_14n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-07-02_4n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-07-06_2n_0p]
+FAILED ../verifier/test_hidden_fixture.py::test_hidden_fixture_charges[C-01_2027-04-02_2n_1p]
+121 failed, 64 passed in 7.45s
+VERIFIER: 64 passed, 121 failed, 0 error, exit=1
+--- exit: 1

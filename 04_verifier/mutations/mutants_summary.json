@@ -1,0 +1,49 @@
+{
+  "mutants": [
+    {
+      "name": "m1_surcharge_rounds_total",
+      "caught": true,
+      "failed": 5,
+      "first_failing_tests": [
+        "test_cr2026_02_pricing.py::test_weekend_surcharge_per_night_rounding",
+        "test_cr2026_02_pricing.py::test_discount_rounding[T-02-723.76-72.38-651.38]",
+        "test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_2n_0p]",
+        "test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-04-02_3n_1p]",
+        "test_hidden_fixture.py::test_hidden_fixture_charges[T-02_2027-07-02_4n_0p]"
+      ]
+    },
+    {
+      "name": "m2_discount_base_excludes_weekend",
+      "caught": true,
+      "failed": 22,
+      "first_failing_tests": [
+        "test_cr2026_02_api.py::test_booking_detail_carries_charges",
+        "test_cr2026_02_api.py::test_list_item_carries_charges",
+        "test_cr2026_02_api.py::test_new_fields_are_persisted_in_db",
+        "test_cr2026_02_api.py::test_summary_counts_discount",
+        "test_cr2026_02_pricing.py::test_long_stay_discount_thresholds[7-2-900.00-90.00-810.00]"
+      ]
+    },
+    {
+      "name": "m3_cabin_allows_pets",
+      "caught": true,
+      "failed": 4,
+      "first_failing_tests": [
+        "test_cr2026_02_pricing.py::test_cabin_rejects_pets[1]",
+        "test_cr2026_02_pricing.py::test_cabin_rejects_pets[2]",
+        "test_cr2026_02_pricing.py::test_cabin_rejects_pets[3]",
+        "test_hidden_fixture.py::test_hidden_fixture_charges[C-01_2027-04-02_2n_1p]"
+      ]
+    },
+    {
+      "name": "m4_cancel_fee_charged_for_pending",
+      "caught": true,
+      "failed": 2,
+      "first_failing_tests": [
+        "test_cr2026_02_pricing.py::test_cancellation_fee_zero_for_pending_booking",
+        "test_hidden_fixture.py::test_hidden_fixture_charges[T-01_2027-07-06_2n_0p]"
+      ]
+    }
+  ],
+  "all_caught": true
+}
